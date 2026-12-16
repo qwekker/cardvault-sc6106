@@ -1,0 +1,32 @@
+{
+  "version": 3,
+  "language": "en",
+  "verifiedAt": "2026-12-16T03:07:33.164Z",
+  "chainId": 11155111,
+  "registry": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+  "marketplace": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+  "block": 12346945,
+  "blockHash": "0x4dfd97e63bdf28ae87d9c713dfe87572d8eeb8ff0bdb1ba519af45652dffaab1",
+  "requestHash": "0x72ac485e951f47cbc202db483f4ab1cae300c357b950169c26fab9e0a0c80424",
+  "mode": "Historical read-only eth_call; no transaction broadcast and no gas charged",
+  "results": [
+    {
+      "name": "Unauthorized receipt registration",
+      "expected": "Revert: AccessControlUnauthorizedAccount",
+      "observed": "Revert: AccessControlUnauthorizedAccount",
+      "result": "PASS"
+    },
+    {
+      "name": "Relisting a redemption-locked receipt",
+      "expected": "Revert: Not available",
+      "observed": "Revert: Not available",
+      "result": "PASS"
+    },
+    {
+      "name": "Shipping before custodian preparation",
+      "expected": "Revert: Cannot ship",
+      "observed": "Revert: Cannot ship",
+      "result": "PASS"
+    }
+  ]
+}

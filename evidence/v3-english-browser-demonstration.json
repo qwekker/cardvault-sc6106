@@ -1,0 +1,46 @@
+{
+  "version": 3,
+  "language": "en",
+  "observedAt": "2026-12-16T03:12:19.134Z",
+  "url": "http://127.0.0.1:5173/",
+  "network": "Sepolia",
+  "registry": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+  "marketplace": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+  "checks": [
+    {
+      "name": "English interface selected",
+      "result": "PASS"
+    },
+    {
+      "name": "English transaction review and evidence table",
+      "result": "PASS"
+    },
+    {
+      "name": "Deposit, register and list at 0.001 test ETH",
+      "result": "PASS"
+    },
+    {
+      "name": "Switch to buyer and purchase receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "Request, prepare and mark shipped",
+      "result": "PASS"
+    },
+    {
+      "name": "Withdraw settlement proceeds",
+      "result": "PASS"
+    },
+    {
+      "name": "Buyer confirms receipt; Released and Receipt burned visible",
+      "result": "PASS"
+    }
+  ],
+  "source": "Direct Chrome and MetaMask UI observations; receipt export independently verified.",
+  "limitations": [
+    "This is a supervised browser demonstration, not a human usability study.",
+    "Card details and delivery references are synthetic.",
+    "The completed workflow used the local web UI against public Sepolia. Public cloud accessibility is verified separately.",
+    "No video recording or delivered course presentation is claimed."
+  ]
+}

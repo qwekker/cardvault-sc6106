@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "exportedAt": "2026-12-16T02:55:19.895Z",
+  "chainId": 11155111,
+  "registry": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+  "marketplace": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+  "account": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "windows": {
+    "shipping": 300,
+    "challenge": 300
+  },
+  "transactions": [
+    {
+      "type": "Link V3 contracts",
+      "hash": "0x1d1b5c44f73954a2303751931a669a736afbbe030ac61e7740bf73e86a48fc4a",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346895,
+      "gasUsed": "312983"
+    },
+    {
+      "type": "Deploy CardMarketplaceV3",
+      "hash": "0xd970d1768dbb32f6165a1c0625ed0c575a7a549c7ec466068797d24f3dde0fe6",
+      "chainId": 11155111,
+      "contract": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+      "status": "confirmed",
+      "block": 12346894,
+      "gasUsed": "8158939"
+    },
+    {
+      "type": "Deploy CardRegistryV3",
+      "hash": "0xc3b5dbd5c225211814a5bb2f1c6da18d80c6fef76fd3f8e44ddfbf2959de9c97",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346863,
+      "gasUsed": "26148765"
+    }
+  ],
+  "assets": [],
+  "limitations": "Browser-session observations. Independently verify receipts. No real physical shipment is proven."
+}

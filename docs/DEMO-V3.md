@@ -1,5 +1,9 @@
 # CardVault V3 Ten-Minute Demonstration Runbook
 
+## Presentation language
+
+Conduct all report-backed demonstrations in English. Select English in CardVault before collecting screenshots or running a wallet scenario. Use English test-case names, expected and observed results, figure captions, narration and presentation notes. Keep the application bilingual; Chinese-language checks remain explicitly labeled localization tests. Preserve original raw evidence and translate only explanatory text. Do not describe older Chinese screenshots as English evidence.
+
 Prepare three graded-card demo receipts, two funded Sepolia wallets, a verified V3 deployment and exported backup evidence. Use the 300-second classroom windows and synthetic references only. Deployment and funding should be completed before the timed presentation. Assign distinct seller, buyer, platform and custodian wallets when available; disclose shared wallets explicitly if using two accounts. Local evaluation uses distinct clearing beneficiaries.
 
 | Time | Demonstration | Evidence to explain |

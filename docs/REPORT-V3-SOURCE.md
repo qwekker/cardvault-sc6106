@@ -11,7 +11,7 @@ Executive summary
 
 CardVault V3 coordinates the sale of a graded trading card while a custodian retains the physical item. A buyer pays a fixed test-ETH price and receives a custody receipt atomically. The seller, platform and assigned custodian accrue 95%, 3% and 2% of the price. Each card has prepaid collateral, and a custodian cannot independently destroy the receipt simply by claiming to have shipped it.
 
-The implementation adds Chinese and English wallet workflows, a challenge period, buyer confirmation, dispute arbitration and historical analytics. Thirty-four automated test groups pass. A separate local scenario confirms 27 transactions and 13 checks. These are bounded software results. Public V3 deployment, a delivered course demonstration and participant review must be supported by their own evidence.
+The implementation adds Chinese and English wallet workflows, a challenge period, buyer confirmation, dispute arbitration and historical analytics. Thirty-four automated test groups pass. A separate local scenario confirms 27 transactions and 13 checks. These are bounded software results. The English Sepolia workflow adds 12 verified transactions and 20 state/event checks. A delivered course presentation and participant review remain separate requirements.
 
 1. Problem and stakeholders
 
@@ -95,7 +95,7 @@ Chinese and English cover navigation, statuses, custody actions, funds, arbitrat
 
 Before each transaction, the UI refreshes chain state and reviews network, sender, destination, receipt and test-ETH amount. MetaMask requests the signature. Account or network changes invalidate the session. The evidence panel records submitted and confirmed hashes, including replacement receipts when reported by the provider. It exports session evidence for independent RPC verification.
 
-The wallet owns signing authority. The site does not request private keys or seed phrases. Synthetic commitment references and salts have a separate export so the public transaction report need not disclose them. Closing the session before export loses those browser-only materials. Mobile testing inspected unconnected and empty states; populated-wallet coverage must be recorded separately.
+The wallet owns signing authority. The site does not request private keys or seed phrases. Synthetic commitment references and salts have a separate export so the public transaction report need not disclose them. Closing the session before export loses those browser-only materials. The English MetaMask scenario separately exercised populated receipts, purchase, funds and redemption. Mobile layout checks cover the earlier unconnected and empty states.
 
 10. Testing and implementation evidence
 
@@ -103,7 +103,7 @@ The twelve V3 contract groups cover permissions, collateral reservation, exact p
 
 Index tests exercise replay deduplication, confirmation depth, a simulated reorganization and concurrent stale updates. The independent local scenario follows buyer confirmation, arbitration compensation and public timeout finalization. All sale proceeds and compensation are withdrawn, and both contract balances end at zero. These local hashes cease to be queryable when Ganache stops.
 
-Raw evidence is in v3-tests.tap, v3-local-evaluation.json, v3-local-verification.json and v3-browser-validation.json. Existing sepolia-* files belong to V2. No V3 public-chain result is claimed until V3 receipts are independently recorded. No external audit, fuzz campaign or human study has been performed.
+V3 public evidence is in sepolia-v3-lifecycle-verification.json and sepolia-v3-lifecycle-checks.json. Three historical read-only calls also reject unauthorized minting, locked relisting and unprepared shipment. Public seller, treasury and custodian roles share one address; local tests use distinct beneficiaries. English reports distinguish these environments. No external audit or human study is claimed.
 
 11. Measurable impact and evaluation plan
 
@@ -117,9 +117,9 @@ A later study should predefine tasks for seller, buyer and custodian, record suc
 
 The private GitHub source repository is https://github.com/qwekker/cardvault-sc6106. Node.js 24 and the lockfile define the local setup. npm run check compiles both generations, runs tests and types, and executes local evaluations. npm run build creates the Worker; npm run build:demo creates the portable wallet build. The new D1 migration adds analytics tables without altering historical migration files.
 
-V3 uses a separate manifest at public/deployments/v3.json. A pending manifest is not a deployment result. Record the two creation transactions, association and relevant business receipts, then run the independent verifier before publishing addresses. V2 Registry 0x929b9463FD4186617c52d149c67BE678767Ab0f3 and Marketplace 0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5 remain historical evidence. Cloud access, V3 execution and a delivered presentation are separate acceptance items.
+The verified V3 manifest pins Registry 0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47 and Marketplace 0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd on Sepolia. Both creation artifacts and mutual association are independently verified. Shipping and challenge windows are 300 seconds. Historical V2 evidence remains unchanged.
 
-The V3 cloud build was published successfully at https://cardvault-graded-collection.qwek5605.chatgpt.site with public access authorized by the participant and independently checked through an unauthenticated HTTP 200 response. CI run 49704237752 passed for commit 695fb78. The V3 Registry creation is independently verified at Sepolia block 12346863; Marketplace creation and association remain pending. See docs/DEPLOYMENT-V3.md for the current evidence record.
+The V3 cloud build was published successfully at https://cardvault-graded-collection.qwek5605.chatgpt.site with public access authorized by the participant and independently checked through an unauthenticated HTTP 200 response. CI run 49704237752 passed for commit 695fb78. The English V3 demonstration completed a 0.001 test-ETH sale, proceeds withdrawal and buyer-confirmed burn. Marketplace ended at zero; Registry retained 0.003 test ETH of free collateral. See docs/DEPLOYMENT-V3.md and the separate V3 evidence.
 
 Du Zhuotong is the only named participant. The user defined the card-custody scope, the 95/3/2 proposal and the bilingual and risk-control requirements. AI assisted implementation, testing, research and document drafting. Actual personal hours, student ID and final contribution review have not been supplied. No additional team members or work history are fabricated.
 

@@ -1,0 +1,190 @@
+{
+  "verifiedAt": "2026-12-16T03:00:22.762Z",
+  "chainId": 11155111,
+  "version": 3,
+  "governance": {
+    "shippingWindow": 300,
+    "challengeWindow": 300,
+    "treasury": "0x0258E85f725F2d17f87f0f25984A7FD503448169"
+  },
+  "registry": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+  "marketplace": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+  "block": 12346926,
+  "blockHash": "0xf4a8fcb128c4a2c14bd02f2392d6ae4db25c6caf5ab630b7c211facfe91e8838",
+  "custodian": null,
+  "marketOwner": null,
+  "paused": false,
+  "runtimeCodeHashes": {
+    "registry": "0xbf53db23ac63738699a0d83b8cc5e14500623fbf330ee3b2de30103e8ed03d81",
+    "marketplace": "0xdd93a7b9607da11ad7d9318c1e070ef2787a55fd9ffaebb714193c6b5aec2083"
+  },
+  "deploymentArtifactMatches": [
+    "CardMarketplace",
+    "CardRegistry"
+  ],
+  "transactions": [
+    {
+      "hash": "0x1d1b5c44f73954a2303751931a669a736afbbe030ac61e7740bf73e86a48fc4a",
+      "operation": "events: MarketplaceConfigured",
+      "verification": "contract-events-through-executor",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+          "name": "MarketplaceConfigured",
+          "index": 385,
+          "topics": [
+            "0x0144fdc246f5220195868b052159ff7be17670b6dcf909c710df6000c4f21066",
+            "0x00000000000000000000000050a57b1ab186d13bc8968ee168a3dc71e3769afd"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346895,
+      "blockHash": "0xef1003184684d5d818370ae254da5354ebf7f8d81ef210aa4a226d3c477426dd",
+      "confirmations": 32,
+      "gasUsed": "312983",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0xd970d1768dbb32f6165a1c0625ed0c575a7a549c7ec466068797d24f3dde0fe6",
+      "operation": "deploy CardMarketplace",
+      "verification": "creation-bytecode",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": null,
+      "effectiveTarget": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+      "contractAddress": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+      "events": [
+        {
+          "address": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+          "name": "RoleGranted",
+          "index": 409,
+          "topics": [
+            "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+          "name": "RoleGranted",
+          "index": 410,
+          "topics": [
+            "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+            "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346894,
+      "blockHash": "0xf6ad233a5d5ef52a2fae7c4e6f5e01b21e32cf9693f37e64c2fdc68538993f90",
+      "confirmations": 33,
+      "gasUsed": "8158939",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0xc3b5dbd5c225211814a5bb2f1c6da18d80c6fef76fd3f8e44ddfbf2959de9c97",
+      "operation": "deploy CardRegistry",
+      "verification": "creation-bytecode",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": null,
+      "effectiveTarget": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "contractAddress": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "events": [
+        {
+          "address": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+          "name": "RoleGranted",
+          "index": 0,
+          "topics": [
+            "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+          "name": "RoleGranted",
+          "index": 1,
+          "topics": [
+            "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+            "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+          "name": "RoleGranted",
+          "index": 2,
+          "topics": [
+            "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+            "0xe28434228950b641dbbc0178de89daa359a87c6ee0d8399aeace52a98fe902b9",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+          "name": "RoleGranted",
+          "index": 3,
+          "topics": [
+            "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+            "0xbb08418a67729a078f87bbc8d02a770929bb68f5bfdf134ae2ead6ed38e2f4ae",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+          "name": "RoleAdminChanged",
+          "index": 4,
+          "topics": [
+            "0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff",
+            "0xe28434228950b641dbbc0178de89daa359a87c6ee0d8399aeace52a98fe902b9",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+          "name": "RoleAdminChanged",
+          "index": 5,
+          "topics": [
+            "0xbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff",
+            "0xbb08418a67729a078f87bbc8d02a770929bb68f5bfdf134ae2ead6ed38e2f4ae",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346863,
+      "blockHash": "0xba51ba2dd2b4a7722fabde9141bb372fc62758edf11d60f36a1218580bbe9bfa",
+      "confirmations": 64,
+      "gasUsed": "26148765",
+      "outerValueWei": "0"
+    }
+  ],
+  "limitations": [
+    "Read-only RPC evidence; this does not prove who operated MetaMask or that physical delivery occurred.",
+    "Creation bytecode is matched only for deployment transactions present in this export; runtime hashes alone are not source verification.",
+    "Executor-routed transactions are verified by events emitted at the CardVault addresses; wrapper calldata, delegation authorization and every nested call are not independently verified. Outer value is not necessarily the purchase price.",
+    "Confirmation counts are recorded at the verification block and do not guarantee finality."
+  ]
+}

@@ -7,7 +7,7 @@ Bilingual graded-card consignment DApp with fixed-price trading, 95/3/2 clearing
 - V3 source: `contracts/CardRegistryV3.sol`, `contracts/CardMarketplaceV3.sol`, `app/chain-lab-v3.tsx`.
 - `npm run check` runs both historical V2 and new V3 tests and local evaluations; `npm run build` builds the Worker; `npm run build:demo` builds the static wallet app.
 - Analytics: D1 migration `drizzle/0001_hot_starhawk.sql`; `POST /api/analytics` synchronizes confirmed on-chain events. `npm run index:v3` builds a SQLite-backed static snapshot after a verified V3 manifest is configured.
-- Public V3 deployment details are recorded in `public/deployments/v3.json`. A `pending` manifest is not a deployment claim. Existing `current.json` and `evidence/sepolia-*` belong to V2.
+- The verified V3 Sepolia pair is recorded in `public/deployments/v3.json`. English MetaMask evidence verifies 12 transactions, 20 lifecycle checks and 3 read-only negative checks in `evidence/sepolia-v3-*`. Historical V2 uses `current.json` and its earlier evidence files.
 
 The following historical notes describe V2 and remain for reproducibility. They do not describe V3 fee, role or redemption behavior.
 

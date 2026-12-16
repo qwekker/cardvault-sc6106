@@ -1,0 +1,149 @@
+{
+  "version": 3,
+  "exportedAt": "2026-12-16T03:08:59.682Z",
+  "chainId": 11155111,
+  "registry": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+  "marketplace": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+  "account": "0xF72d3B36594dA7b06E3994112C8B1516e57cB3aA",
+  "windows": {
+    "shipping": 300,
+    "challenge": 300
+  },
+  "transactions": [
+    {
+      "type": "Confirm receipt and burn (irreversible)",
+      "hash": "0xa3da05812cdb0f806a6ed21cad764e2fafcd31845450f9150e787607d100c562",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346964,
+      "gasUsed": "61504"
+    },
+    {
+      "type": "Withdraw proceeds",
+      "hash": "0xc4740fcda6d8eea11698085cae7b16b43c2629a5858ebd64bbfc6974ec491818",
+      "chainId": 11155111,
+      "contract": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+      "status": "confirmed",
+      "block": 12346957,
+      "gasUsed": "53576"
+    },
+    {
+      "type": "Mark shipped",
+      "hash": "0x1715f5dba0449224528aa71bf2cb6008e6c64fc1172d8f453fe0fd8a336be99d",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346955,
+      "gasUsed": "436818"
+    },
+    {
+      "type": "Prepare redemption",
+      "hash": "0x20ada0464538768d4745b4edefaccc7ef9091a34eb7bc6456cd48b9bcfb79cf2",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346952,
+      "gasUsed": "215367"
+    },
+    {
+      "type": "Request redemption",
+      "hash": "0x72ac485e951f47cbc202db483f4ab1cae300c357b950169c26fab9e0a0c80424",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346945,
+      "gasUsed": "441545"
+    },
+    {
+      "type": "Buy card",
+      "hash": "0xcc18fd6462ab24efea671e07d8b15f198fb8f6e4838c38a3649be9733a2e782b",
+      "chainId": 11155111,
+      "contract": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+      "status": "confirmed",
+      "block": 12346942,
+      "gasUsed": "415585"
+    },
+    {
+      "type": "List",
+      "hash": "0xa593d5f516ab30f60afecea413fc227586f576196305d2606b35e0bb48cb48b4",
+      "chainId": 11155111,
+      "contract": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+      "status": "confirmed",
+      "block": 12346937,
+      "gasUsed": "452566"
+    },
+    {
+      "type": "Register card",
+      "hash": "0x522bb7b0efba6735498adb3342c3fa7b83bda88e1ea88e0e8eec0e0136750e50",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346934,
+      "gasUsed": "2478764"
+    },
+    {
+      "type": "Deposit collateral",
+      "hash": "0xe3da1ff53fc01c8428e6b76369daadf0ecf803317d4a8f885c16d458155d25c9",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346931,
+      "gasUsed": "243221"
+    },
+    {
+      "type": "Link V3 contracts",
+      "hash": "0x1d1b5c44f73954a2303751931a669a736afbbe030ac61e7740bf73e86a48fc4a",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346895,
+      "gasUsed": "312983"
+    },
+    {
+      "type": "Deploy CardMarketplaceV3",
+      "hash": "0xd970d1768dbb32f6165a1c0625ed0c575a7a549c7ec466068797d24f3dde0fe6",
+      "chainId": 11155111,
+      "contract": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+      "status": "confirmed",
+      "block": 12346894,
+      "gasUsed": "8158939"
+    },
+    {
+      "type": "Deploy CardRegistryV3",
+      "hash": "0xc3b5dbd5c225211814a5bb2f1c6da18d80c6fef76fd3f8e44ddfbf2959de9c97",
+      "chainId": 11155111,
+      "contract": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+      "status": "confirmed",
+      "block": 12346863,
+      "gasUsed": "26148765"
+    }
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "holder": "",
+      "state": 4,
+      "price": "0.0",
+      "custodian": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "bond": "0.001",
+      "meta": {
+        "name": "Pikachu demo",
+        "grader": "PSA",
+        "grade": "10",
+        "certificate": "V3-DEMO-1001",
+        "category": "pokemon",
+        "year": "2024",
+        "set": "Demo set",
+        "number": "025",
+        "variant": "Base"
+      },
+      "shipBy": 1797390564,
+      "challengeEnds": 1797390696,
+      "tracking": "0x61f3a5697ee8283a4d031251909d3ea3d38ad43bafceefdc9ca1c3ec917b6dab",
+      "delivery": "0x77dcbe748017c36e242dd4fe37497b75b22adb135cf670db3bdb170a3e8bc0b8",
+      "dispute": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "limitations": "Browser-session observations. Independently verify receipts. No real physical shipment is proven."
+}

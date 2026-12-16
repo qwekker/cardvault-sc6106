@@ -1,1 +1,12 @@
-{"version":3,"status":"pending","chainId":11155111,"registry":"","marketplace":"","deploymentBlock":0,"note":"V3 contracts await a new testnet deployment. V2 evidence remains in current.json."}
+{
+  "version": 3,
+  "status": "deployed",
+  "chainId": 11155111,
+  "registry": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+  "marketplace": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+  "deploymentBlock": 12346863,
+  "note": "Sepolia course demonstration. Exact creation artifacts and mutual contract association independently verified. Both windows are 300 seconds.",
+  "shippingWindow": 300,
+  "challengeWindow": 300,
+  "verifiedAt": "2026-12-16T03:00:22.762Z"
+}

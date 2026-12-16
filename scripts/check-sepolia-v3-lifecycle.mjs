@@ -1,0 +1,31 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {Contract,JsonRpcProvider,parseEther,ZeroAddress} from 'ethers';
+const report=JSON.parse(fs.readFileSync('evidence/sepolia-v3-lifecycle-verification.json'));
+const p=new JsonRpcProvider(process.env.RPC_URL||'https://ethereum-sepolia-rpc.publicnode.com',undefined,{cacheTimeout:-1});
+try {
+ assert.equal(Number((await p.getNetwork()).chainId),11155111);
+ const r=new Contract(report.registry,JSON.parse(fs.readFileSync('public/contracts/CardRegistryV3.json')).abi,p),m=new Contract(report.marketplace,JSON.parse(fs.readFileSync('public/contracts/CardMarketplaceV3.json')).abi,p);
+ const expectedEvents={register:'Registered',list:'Listed',buy:'Purchased',requestWithdrawal:'WithdrawalRequested',prepareWithdrawal:'WithdrawalPrepared',markShipped:'Shipped',confirmReceipt:'Released'};
+ const byOp=op=>{const tx=report.transactions.find(t=>t.operation===op||t.events.some(e=>e.name===expectedEvents[op]));assert.ok(tx,op);return tx;};
+ const buyer='0xF72d3B36594dA7b06E3994112C8B1516e57cB3aA',seller='0x0258E85f725F2d17f87f0f25984A7FD503448169';
+ const checks=[];const check=(name,actual,expected)=>{assert.equal(String(actual).toLowerCase(),String(expected).toLowerCase(),name);checks.push({name,result:'PASS',actual:String(actual),expected:String(expected)});};
+ for(const [op,state] of [['register',1],['list',2],['buy',1],['requestWithdrawal',3],['prepareWithdrawal',5],['markShipped',6],['confirmReceipt',4]])check(`${op}: receipt state`,(await r.records(1,{blockTag:byOp(op).block})).state,state);
+ const purchase=byOp('buy');check('Buyer owns receipt after purchase',await r.ownerOf(1,{blockTag:purchase.block}),buyer);
+ const event=purchase.events.find(e=>e.name==='Purchased');assert.ok(event);
+ const sale=m.interface.parseLog(event).args;
+ check('Sale event: price',sale.price,parseEther('0.001'));
+ check('Sale event: seller credit',sale.sellerAmount,parseEther('0.00095'));
+ check('Sale event: platform credit',sale.platformAmount,parseEther('0.00003'));
+ check('Sale event: custodian credit',sale.custodianAmount,parseEther('0.00002'));
+ check('Aliased beneficiaries retain total payment',await m.proceeds(seller,{blockTag:purchase.block}),parseEther('0.001'));
+ check('Collateral remains reserved after purchase',await r.reservedBond(seller,{blockTag:purchase.block}),parseEther('0.001'));
+ const end=byOp('confirmReceipt').block,o={blockTag:end};
+ check('Collateral reservation released after confirmation',await r.reservedBond(seller,o),0);
+ check('Deposited collateral remains available',await r.availableBond(seller,o),parseEther('0.003'));
+ check('Proceeds fully withdrawn',await m.proceeds(seller,o),0);
+ check('Marketplace balance is zero',await p.getBalance(report.marketplace,end),0);
+ check('Registry retains only reusable custodian deposit',await p.getBalance(report.registry,end),parseEther('0.003'));
+ await assert.rejects(r.ownerOf(1,o),e=>e.code==='CALL_EXCEPTION'&&e.revert?.name==='ERC721NonexistentToken');checks.push({name:'Burned receipt has no ERC-721 owner',result:'PASS'});
+ for(const tx of report.transactions)assert.equal((await p.getBlock(tx.block)).hash,tx.blockHash);
+ const out={version:3,language:'en',verifiedAt:new Date().toISOString(),chainId:11155111,registry:report.registry,marketplace:report.marketplace,transactions:report.transactions.length,businessTransactions:report.transactions.filter(t=>!t.operation.startsWith('deploy ')&&!t.events.some(e=>e.name==='MarketplaceConfigured')).length,checks,beneficiaries:'Seller, treasury and assigned custodian share Account 1; independent addresses are covered by local tests.',limitations:'English UI demonstration uses synthetic card and delivery data. No physical shipment or delivered course presentation is proven. Executor-routed calls are identified by verified contract events; wrapper calldata is not independently verified.'};
+ fs.writeFileSync('evidence/sepolia-v3-lifecycle-checks.json',JSON.stringify(out,null,2)+'\n');console.log(JSON.stringify({transactions:out.transactions,checks:checks.length,operations:report.transactions.map(t=>t.operation)}));
+}finally{p.destroy()}

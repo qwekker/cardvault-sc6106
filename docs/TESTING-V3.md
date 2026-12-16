@@ -1,5 +1,7 @@
 # CardVault V3 Testing Report
 
+Reporting language: English. All new demonstrations and screenshots supporting this report use the English CardVault interface, except explicitly labeled Chinese localization checks. Test names, expected and observed results, evidence captions and demo narration are in English. Original historical evidence is preserved unchanged.
+
 ## Recorded results
 
 The recorded run on 16 December 2026 passed all 34 automated test groups with zero failures: 19 historical tests and 15 new V3 groups. The new groups comprise 12 contract groups and 3 metadata/analytics groups. Groups contain multiple assertions; 34 is not a count of every assertion. Raw results: evidence/v3-tests.tap.
@@ -36,7 +38,9 @@ An independent three-card local EVM scenario recorded 27 confirmed transactions 
 
 The production Worker and static wallet builds passed. TypeScript checking passed. Local browser checks verified English/Chinese navigation, localized missing-wallet errors, disabled signing controls, remembered language, and no horizontal document overflow at 390px and 1360px viewport settings. Chrome connected the existing Account 1 wallet on Sepolia.
 
-V3 public-chain deployment and populated-wallet browser results must be read from separately recorded V3 evidence. Existing evidence/sepolia-* files are V2 and must not be relabeled. The V3 manifest remains pending until actual deployment receipts have been independently verified.
+The English MetaMask demonstration completed on Sepolia with 12 independently verified transactions: two deployments, association and nine business transactions. Twenty historical-state and event assertions passed, including exact 95/3/2 amounts, buyer ownership, the full redemption sequence, receipt burn, released collateral and proceeds withdrawal. Three additional read-only negative checks at the canonical post-request block rejected unauthorized registration, locked relisting and shipping before preparation. These eth_call checks do not broadcast failed transactions.
+
+Evidence: sepolia-v3-lifecycle-export.json, sepolia-v3-lifecycle-verification.json, sepolia-v3-lifecycle-checks.json and sepolia-v3-negative-checks.json. The sale price was 0.001 test ETH. Seller, treasury and custodian share Account 1; independent beneficiaries are tested locally. Executor-routed operations are verified through contract events, without claiming to decode every wrapper call. Marketplace balance ended at zero; Registry retained 0.003 test ETH of available, unreserved custodian collateral. Dispute compensation and timeout paths are locally tested, not claimed as V3 public-chain transactions.
 
 ## Limits
 
