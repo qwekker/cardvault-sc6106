@@ -5,7 +5,7 @@
   "slideCount": 12,
   "nativeTables": 4,
   "nativeCharts": 1,
-  "slidesSha256": "1f5fa37954e2517b3313ce90dbd4a997df4e43fb1617c51d1147e098cde3d2b6",
+  "slidesSha256": "bc4b4e0155f6f233e6b5f74f7ec38a12ddc9f1f4c2a703dc8fca5c6c5c9de7da",
   "checks": [
     "All report pages and companion pages rendered and visually inspected; changed pages rechecked",
     "All 12 exported slides rendered and visually inspected",
@@ -13,8 +13,9 @@
     "Presentation package, layout, fonts and embedded chart workbook checks passed"
   ],
   "limitations": [
-    "PowerPoint native application rendering was not tested",
-    "Course demonstration and participant review still pending"
+    "Native PowerPoint application rendering was not tested.",
+    "An English browser transaction walkthrough was completed; the assessed course presentation or 10-minute video is still pending.",
+    "Participant review and actual personal contribution hours still require the student."
   ],
   "files": [
     "CardVault-V3-Technical-Report.docx",
@@ -22,6 +23,15 @@
     "CardVault-V3-User-Manual.docx",
     "CardVault-V3-Live-Demo-Runbook.docx",
     "CardVault-V3-Individual-Contribution-Report.docx",
-    "CardVault-V3-Presentation-Reviewed.pptx"
-  ]
+    "CardVault-V3-Presentation-Deployed.pptx"
+  ],
+  "verifiedDate": "2026-12-16",
+  "documentPageCounts": {
+    "Technical-Report": 13,
+    "Testing-Report": 3,
+    "User-Manual": 2,
+    "Individual-Contribution-Report": 2,
+    "Live-Demo-Runbook": 1
+  },
+  "visualInspection": "Changed report pages and all changed companion pages inspected at full resolution; remaining pages image-identical to previously inspected renders. All 12 deployed-version slides visually inspected. The final one-page English runbook was separately inspected."
 }

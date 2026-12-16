@@ -1,0 +1,67 @@
+{
+  "verifiedAt": "2026-12-16T03:30:41.476Z",
+  "url": "https://cardvault-graded-collection.qwek5605.chatgpt.site",
+  "anonymousHTMLStatus": 200,
+  "manifest": {
+    "version": 3,
+    "status": "deployed",
+    "chainId": 11155111,
+    "registry": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+    "marketplace": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+    "deploymentBlock": 12346863,
+    "note": "Sepolia course demonstration. Exact creation artifacts and mutual contract association independently verified. Both windows are 300 seconds.",
+    "shippingWindow": 300,
+    "challengeWindow": 300,
+    "verifiedAt": "2026-12-16T03:00:22.762Z"
+  },
+  "syncStatus": 200,
+  "getStatus": 200,
+  "snapshot": {
+    "version": 3,
+    "chainId": 11155111,
+    "registry": "0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47",
+    "marketplace": "0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd",
+    "deploymentBlock": 12346863,
+    "indexedBlock": 12347054,
+    "blockHash": "0x072f3c19a36042a2e036b00a8c7e7b3099fcd8746d25d6dd41d6eeed275307f7",
+    "blockTime": 1797391656,
+    "head": 12347066,
+    "confirmations": 12,
+    "updatedAt": "2026-12-16T03:30:40.999Z",
+    "cards": [
+      {
+        "id": 1,
+        "marketKey": "0x7ca7428a79be28c2121ba7d3cd585092570e7dbdbf576b17d68eba6492b67f06",
+        "custodian": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+        "state": 4,
+        "name": "Pikachu demo"
+      }
+    ],
+    "sales": [
+      {
+        "id": "0xcc18fd6462ab24efea671e07d8b15f198fb8f6e4838c38a3649be9733a2e782b:44",
+        "tokenId": 1,
+        "marketKey": "0x7ca7428a79be28c2121ba7d3cd585092570e7dbdbf576b17d68eba6492b67f06",
+        "price": "1000000000000000",
+        "seller": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+        "buyer": "0xF72d3B36594dA7b06E3994112C8B1516e57cB3aA",
+        "custodian": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+        "timestamp": 1797390228,
+        "block": 12346942,
+        "hash": "0xcc18fd6462ab24efea671e07d8b15f198fb8f6e4838c38a3649be9733a2e782b",
+        "blockHash": "0x3087056071005d868fe8b1d95e813ff89df9ffb0ab45a4b9a7e55c37cb98f2de",
+        "sellerAmount": "950000000000000",
+        "platformAmount": "30000000000000",
+        "custodianAmount": "20000000000000"
+      }
+    ],
+    "complete": true
+  },
+  "checks": [
+    "Anonymous public HTML: PASS",
+    "Deployed V3 pair: PASS",
+    "Cloud D1 synchronization: PASS",
+    "One confirmed 0.001 test-ETH sale: PASS",
+    "Released inventory state indexed: PASS"
+  ]
+}

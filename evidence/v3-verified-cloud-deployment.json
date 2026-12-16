@@ -1,0 +1,17 @@
+{
+  "id": "appgdep_6b2205a8221c819199f6bb62da656874",
+  "project_id": "appgprj_6b21d53a08248191950ad92ec070cd95",
+  "title": "CardVault · 卡藏",
+  "version_id": "appgprj_6b21d53a08248191950ad92ec070cd95~appgver_725d3f61c8f081919b758d8aab313a5d",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://cardvault-graded-collection.qwek5605.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6b21dbea4fe4819193b75c0b0ab3e841",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-12-16T03:30:04.870003+00:00",
+  "sourceCommit": "a5c4da98dded49008764dc755e2f482fab5ec110",
+  "audience": "public"
+}

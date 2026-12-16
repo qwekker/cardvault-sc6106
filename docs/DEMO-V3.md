@@ -2,7 +2,7 @@
 
 ## Presentation language
 
-Conduct all report-backed demonstrations in English. Select English in CardVault before collecting screenshots or running a wallet scenario. Use English test-case names, expected and observed results, figure captions, narration and presentation notes. Keep the application bilingual; Chinese-language checks remain explicitly labeled localization tests. Preserve original raw evidence and translate only explanatory text. Do not describe older Chinese screenshots as English evidence.
+Use English for report-backed demonstrations, screenshots, test cases, captions and narration. Label Chinese checks as localization tests and preserve original raw evidence unchanged. The application remains bilingual.
 
 Prepare three graded-card demo receipts, two funded Sepolia wallets, a verified V3 deployment and exported backup evidence. Use the 300-second classroom windows and synthetic references only. Deployment and funding should be completed before the timed presentation. Assign distinct seller, buyer, platform and custodian wallets when available; disclose shared wallets explicitly if using two accounts. Local evaluation uses distinct clearing beneficiaries.
 
@@ -18,6 +18,4 @@ Prepare three graded-card demo receipts, two funded Sepolia wallets, a verified 
 | 8:00–9:00 | Analytics and one negative test | Confirmed logs, sample counts, unpriced inventory |
 | 9:00–10:00 | Architecture, test evidence and limitations | 34 groups, 27 local transactions, future lending only |
 
-Do not wait for a five-minute timeout during the live segment: prepare one eligible example before starting, or demonstrate the tested timeout path from recorded evidence. Explain that an account still needs to send the finalization transaction. Pause the narration when MetaMask needs attention rather than claiming an unconfirmed result.
-
-Fallback: show the verified local evaluation and raw testing report if public RPC or wallet signing is unavailable. Label the environment accurately. A runbook is not a completed video or delivered live demonstration.
+For timeout paths, prepare an eligible receipt or show recorded local evidence. Finalization requires a transaction. If RPC or wallet access fails, use verified backup evidence and label its environment. A runbook does not prove that a course presentation or video was delivered.
