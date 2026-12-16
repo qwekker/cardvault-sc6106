@@ -1,0 +1,22 @@
+{
+  "chainId": 11155111,
+  "version": 2,
+  "registry": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+  "marketplace": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+  "account": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "source": "Addresses and transaction hashes observed in the MetaMask-connected CardVault browser interface on 16 December 2026. Independently verified with a read-only RPC.",
+  "transactions": [
+    {
+      "hash": "0xf3ae7ae47100d7b88e7eff0621d214eb0210779ea2fe26ffcc2f44fa680e59c9",
+      "chainId": 11155111
+    },
+    {
+      "hash": "0xf1fd11675212c5d396f6b0bf8024baf8ea40e699f0a183bfc339ad3cd53a1405",
+      "chainId": 11155111
+    },
+    {
+      "hash": "0x027d3456f0345f5b5ab89cc57d0e82ab043e3d92a7837acd7b93498fd5bf1766",
+      "chainId": 11155111
+    }
+  ]
+}

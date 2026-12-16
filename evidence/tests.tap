@@ -9,19 +9,19 @@ TAP version 13
 # Subtest: live evidence verification checks deployments, association, chain and transaction destination
 ok 1 - live evidence verification checks deployments, association, chain and transaction destination
   ---
-  duration_ms: 343.366625
+  duration_ms: 575.78575
   type: 'test'
   ...
 # Subtest: card metadata round-trips without external fetch and rejects oversized input
 ok 2 - card metadata round-trips without external fetch and rejects oversized input
   ---
-  duration_ms: 0.731125
+  duration_ms: 1.070084
   type: 'test'
   ...
 # Subtest: transaction network whitelist excludes mainnet and unknown chains
 ok 3 - transaction network whitelist excludes mainnet and unknown chains
   ---
-  duration_ms: 0.063584
+  duration_ms: 0.070041
   type: 'test'
   ...
 # bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
@@ -34,97 +34,97 @@ ok 3 - transaction network whitelist excludes mainnet and unknown chains
 # Subtest: only custodian can register; certificate is unique, canonical and stays consumed
 ok 4 - only custodian can register; certificate is unique, canonical and stays consumed
   ---
-  duration_ms: 291.97875
+  duration_ms: 286.214667
   type: 'test'
   ...
 # Subtest: unauthorized users cannot list, configure or settle custody receipts
 ok 5 - unauthorized users cannot list, configure or settle custody receipts
   ---
-  duration_ms: 80.936417
+  duration_ms: 84.399833
   type: 'test'
   ...
 # Subtest: purchase is atomic, exact price only, no double purchase, pull-based seller payment
 ok 6 - purchase is atomic, exact price only, no double purchase, pull-based seller payment
   ---
-  duration_ms: 223.340542
+  duration_ms: 239.500334
   type: 'test'
   ...
 # Subtest: plain ERC721 transfers and approved-operator transfers cannot bypass marketplace
 ok 7 - plain ERC721 transfers and approved-operator transfers cannot bypass marketplace
   ---
-  duration_ms: 81.6
+  duration_ms: 81.920042
   type: 'test'
   ...
 # Subtest: withdrawal locks listings; only holder cancels, only custodian closes, burn is final
 ok 8 - withdrawal locks listings; only holder cancels, only custodian closes, burn is final
   ---
-  duration_ms: 230.919416
+  duration_ms: 225.039208
   type: 'test'
   ...
 # Subtest: pause prevents new trading but permits cancellation and exits
 ok 9 - pause prevents new trading but permits cancellation and exits
   ---
-  duration_ms: 157.140916
+  duration_ms: 149.409958
   type: 'test'
   ...
 # Subtest: custodian acceptance locks cancellation and requires acceptance before physical release
 ok 10 - custodian acceptance locks cancellation and requires acceptance before physical release
   ---
-  duration_ms: 158.810375
+  duration_ms: 160.643292
   type: 'test'
   ...
 # Subtest: failed receiver preserves seller credit and reentrant receiver cannot withdraw twice
 ok 11 - failed receiver preserves seller credit and reentrant receiver cannot withdraw twice
   ---
-  duration_ms: 507.039167
+  duration_ms: 476.84725
   type: 'test'
   ...
 # Subtest: fixed-price purchase conserves balances and atomically transfers custody
 ok 12 - fixed-price purchase conserves balances and atomically transfers custody
   ---
-  duration_ms: 4.050916
+  duration_ms: 3.308791
   type: 'test'
   ...
 # Subtest: stale prices and self purchases fail without modifying state
 ok 13 - stale prices and self purchases fail without modifying state
   ---
-  duration_ms: 0.289667
+  duration_ms: 0.217417
   type: 'test'
   ...
 # Subtest: pending inventory cannot be sold and only custodian can approve
 ok 14 - pending inventory cannot be sold and only custodian can approve
   ---
-  duration_ms: 0.197459
+  duration_ms: 0.18675
   type: 'test'
   ...
 # Subtest: duplicate certificates are canonicalized and rejected
 ok 15 - duplicate certificates are canonicalized and rejected
   ---
-  duration_ms: 0.156084
+  duration_ms: 0.221333
   type: 'test'
   ...
 # Subtest: only holder can request withdrawal and listed cards must be unlisted
 ok 16 - only holder can request withdrawal and listed cards must be unlisted
   ---
-  duration_ms: 0.085709
+  duration_ms: 0.099542
   type: 'test'
   ...
 # Subtest: withdrawal locks trading, can cancel before preparation, release is final
 ok 17 - withdrawal locks trading, can cancel before preparation, release is final
   ---
-  duration_ms: 0.270083
+  duration_ms: 0.257708
   type: 'test'
   ...
 # Subtest: shipping needs destination and tracking, release cannot bypass confirmation
 ok 18 - shipping needs destination and tracking, release cannot bypass confirmation
   ---
-  duration_ms: 0.305666
+  duration_ms: 0.166875
   type: 'test'
   ...
 # Subtest: invalid balances, prices and excessive fields fail closed
 ok 19 - invalid balances, prices and excessive fields fail closed
   ---
-  duration_ms: 0.1865
+  duration_ms: 0.148958
   type: 'test'
   ...
 1..19
@@ -135,4 +135,4 @@ ok 19 - invalid balances, prices and excessive fields fail closed
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1993.929166
+# duration_ms 1972.903666

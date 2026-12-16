@@ -1,1 +1,12 @@
-{"version":2,"chainId":11155111,"status":"pending-wallet-deployment","registry":"","marketplace":"","note":"Deploy from the UI with MetaMask; no public testnet deployment is claimed."}
+{
+  "version": 2,
+  "chainId": 11155111,
+  "status": "deployed-and-verified",
+  "registry": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+  "marketplace": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+  "custodian": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "verifiedAt": "2026-12-16T01:35:08.778Z",
+  "verificationBlock": 12346529,
+  "verificationEvidence": "evidence/sepolia-verification.json",
+  "note": "Course testnet deployment; token 1 completed simulated redemption. Register a new unique certificate for another demonstration."
+}

@@ -1,0 +1,137 @@
+{
+  "exportedAt": "2026-12-16T01:34:54.272Z",
+  "chainId": 11155111,
+  "version": 2,
+  "registry": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+  "marketplace": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+  "account": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "transactions": [
+    {
+      "type": "领取销售款",
+      "hash": "0x2f5fb769eafecad4a97090e7e031702fe468e7d09850022acff173cb3c0c173e",
+      "chainId": 11155111,
+      "contract": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "status": "confirmed",
+      "block": 12346527,
+      "gasUsed": "43784"
+    },
+    {
+      "type": "确认交付并销毁凭证（不可撤销）",
+      "hash": "0x189015778b3a1e2fd314eeae362a190a2275621b6185f86047b447626901594b",
+      "chainId": 11155111,
+      "contract": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "status": "confirmed",
+      "block": 12346522,
+      "gasUsed": "218738"
+    },
+    {
+      "type": "受理提卡并锁定取消",
+      "hash": "0xce86cda5e50592111b38aaad02d3e69d884945ff2093f1a6b0cb1d3e4e070628",
+      "chainId": 11155111,
+      "contract": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "status": "confirmed",
+      "block": 12346519,
+      "gasUsed": "31320"
+    },
+    {
+      "type": "申请实物提卡",
+      "hash": "0x484d46be8bfcbac18a95bf9237f7989f2841b9014255b8fb59bba5005401b9c3",
+      "chainId": 11155111,
+      "contract": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "status": "confirmed",
+      "block": 12346514,
+      "gasUsed": "322096"
+    },
+    {
+      "type": "购买卡片",
+      "hash": "0x71151e101c0c03a044a3843ac5957cb526f6fa23953fc96a465ffc0824039d56",
+      "chainId": 11155111,
+      "contract": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "status": "confirmed",
+      "block": 12346509,
+      "gasUsed": "290545"
+    },
+    {
+      "type": "固定价格挂牌",
+      "hash": "0x24229c2f236afe686d59a7b91d7b0926e270334974a1a670151cb43d515bf135",
+      "chainId": 11155111,
+      "contract": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "status": "confirmed",
+      "block": 12346497,
+      "gasUsed": "440608"
+    },
+    {
+      "type": "取消挂牌",
+      "hash": "0x29d09f5c86d172d8a9b338fc6a7c884bd312d5278a3aa432353bc7e10be8c3f5",
+      "chainId": 11155111,
+      "contract": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "status": "confirmed",
+      "block": 12346492,
+      "gasUsed": "215808"
+    },
+    {
+      "type": "固定价格挂牌",
+      "hash": "0x60347133c1cf276dad29e47e1e938c589f2297f9cec52ccc63fc602042504e8e",
+      "chainId": 11155111,
+      "contract": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "status": "confirmed",
+      "block": 12346476,
+      "gasUsed": "440596"
+    },
+    {
+      "type": "核验入库",
+      "hash": "0x0991637bcc3496620cbf7532d13b3829c7d46a1091519f582d2f33db20a4c6e6",
+      "chainId": 11155111,
+      "contract": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "status": "confirmed",
+      "block": 12346472,
+      "gasUsed": "1695902"
+    },
+    {
+      "type": "关联合约",
+      "hash": "0x027d3456f0345f5b5ab89cc57d0e82ab043e3d92a7837acd7b93498fd5bf1766",
+      "chainId": 11155111,
+      "contract": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "status": "confirmed",
+      "block": 12346470,
+      "gasUsed": "354971"
+    },
+    {
+      "type": "部署 CardMarketplace",
+      "hash": "0xf1fd11675212c5d396f6b0bf8024baf8ea40e699f0a183bfc339ad3cd53a1405",
+      "chainId": 11155111,
+      "contract": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "status": "confirmed",
+      "block": 12346469,
+      "gasUsed": "5040748"
+    },
+    {
+      "type": "部署 CardRegistry",
+      "hash": "0xf3ae7ae47100d7b88e7eff0621d214eb0210779ea2fe26ffcc2f44fa680e59c9",
+      "chainId": 11155111,
+      "contract": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "status": "confirmed",
+      "block": 12346468,
+      "gasUsed": "14473019"
+    }
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "holder": "",
+      "status": 4,
+      "price": "0.0",
+      "seller": "0x0000000000000000000000000000000000000000",
+      "meta": {
+        "name": "Pikachu demo",
+        "grader": "PSA",
+        "grade": "10",
+        "certificate": "DEMO-1001",
+        "category": "pokemon",
+        "year": "2024"
+      },
+      "commitment": "0xbf1c68eb7fcfbb54f77a88636b9ed7a5698700f86435a10f83109f62e0d8184d"
+    }
+  ],
+  "limitations": "Browser session evidence only. Verify receipts independently on the stated chain."
+}

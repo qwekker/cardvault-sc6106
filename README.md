@@ -12,7 +12,7 @@ The default homepage is a MetaMask-signed marketplace. It reads ownership, listi
 
 `/simulation` is a separate authenticated practice workspace with D1 persistence and R2 photos. Its role selector and CVT balances are fictional. It does not write to the chain, and its database is not the source of truth for the public market.
 
-**Public Sepolia deployment has not been performed.** Connect a dedicated test wallet to deploy V2, or import existing V2 addresses. `public/deployments/current.json` deliberately contains empty addresses until a verified deployment is supplied. The site can be cloud-hosted before its contracts are deployed.
+**Sepolia deployment and the full wallet lifecycle are verified.** Registry: `0x929b9463FD4186617c52d149c67BE678767Ab0f3`; Marketplace: `0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5`. The published manifest preloads these addresses. Twelve successful receipts cover deployment, registration, a price change, purchase at **0.001 test ETH**, redemption and payout. See [Sepolia evidence](docs/SEPOLIA.md). Token 1 is already Released; use a new certificate for another demonstration.
 
 ## Quick start
 
@@ -35,6 +35,14 @@ Run `db:local` only once for this migration on a new database. The local Sites s
 
 ## Verification
 
+The wallet interface also has a static build for hosting without the optional simulator backend:
+
+```sh
+CARDVAULT_BASE_PATH=/cardvault-demo/ npm run build:demo
+```
+
+This produces `dist-demo/` with the same wallet component, compiled contract artifacts and verified Sepolia manifest. It omits the independent D1/R2 practice workspace. Set the base path to match the hosting URL; use `/` for a root domain. No private wallet key or backend credential is embedded. Preparing this build does not itself establish public deployment; see the hosting evidence.
+
 ```sh
 npm run check
 npm run build
@@ -47,7 +55,7 @@ npm run build
 1. Prepare test accounts A (custodian/seller) and B (buyer) with test ETH.
 2. A connects MetaMask on Sepolia and opens **连接与部署**. Deploy Registry, Marketplace and their association in three signed transactions.
 3. A opens **保管工作台**, registers a sample graded card with a unique certificate and A as holder. Metadata is public and must not contain personal information.
-4. A opens **我的寄存**, selects the card and lists at 0.01 test ETH.
+4. A opens **我的寄存**, selects the card and lists at 0.001 test ETH.
 5. Switch MetaMask to B, reconnect and load the same contract addresses. B buys from **交易市场**. One transaction transfers the receipt and credits A's proceeds.
 6. B requests redemption using a synthetic reference. A accepts the request, locking cancellation, then confirms simulated delivery and burns the receipt.
 7. A withdraws sale proceeds. Export transaction evidence and inspect the public transaction links.
@@ -92,7 +100,7 @@ To independently check an exported browser manifest against the chain, set `RPC_
 npm run contracts:verify -- CardVault-chain-11155111.json evidence/sepolia-verification.json
 ```
 
-This read-only check verifies chain and contract association, successful canonical receipts, transaction destinations and deployment bytecode when creation transactions are included. It records confirmations and runtime hashes. It does not prove physical delivery or replace explorer source verification. Use a new output filename for each run; existing evidence is never overwritten.
+This read-only check verifies chain and contract association, successful canonical receipts, direct calldata and deployment bytecode when creation transactions are included. For executor-routed transactions it verifies events emitted by the CardVault addresses, without claiming to decode all nested calls or delegations. It records confirmations and runtime hashes. It does not prove physical delivery or replace explorer source verification. Use a new output filename for each run; existing evidence is never overwritten.
 
 Cloud source/build metadata is in `.openai/hosting.json`, with D1 and R2 bindings. Cloud publication evidence is recorded in `evidence/cloud-deployment.json` when available. The current Sites-managed source repository is separate from a GitHub repository.
 

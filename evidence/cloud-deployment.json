@@ -15,5 +15,10 @@
   },
   "v2DeploymentId": null,
   "publicAccessVerified": false,
-  "sepoliaDeploymentStatus": "pending-wallet-deployment"
+  "sepoliaDeploymentStatus": "deployed-lifecycle-verified",
+  "githubPagesPrivateAttempt": {
+    "status": "rejected",
+    "httpStatus": 422,
+    "reason": "Current plan does not support GitHub Pages for this private repository."
+  }
 }

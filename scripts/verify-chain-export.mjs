@@ -33,7 +33,15 @@ export async function verifyChainExport(provider, manifest, artifacts) {
     if (receipt.status !== 1 || receipt.blockNumber > block.number) throw new Error(`Transaction not successful at verification block: ${item.hash}`);
     const canonicalBlock = await provider.getBlock(receipt.blockNumber);
     if (canonicalBlock?.hash !== receipt.blockHash) throw new Error('Transaction receipt is no longer on the canonical chain');
-    let operation;
+    const events = receipt.logs.flatMap(log => {
+      const address = getAddress(log.address);
+      if (address !== registry && address !== marketplace) return [];
+      try {
+        const parsed = (address === registry ? r.interface : m.interface).parseLog(log);
+        return parsed ? [{address, name: parsed.name, index: log.index, topics: [...log.topics], data: log.data}] : [];
+      } catch { return []; }
+    });
+    let operation, verification = 'calldata', effectiveTarget = tx.to;
     if (tx.to === null) {
       const deployed = getAddress(receipt.contractAddress);
       const name = deployed === registry ? 'CardRegistry' : deployed === marketplace ? 'CardMarketplace' : null;
@@ -44,19 +52,31 @@ export async function verifyChainExport(provider, manifest, artifacts) {
       if (tx.data.toLowerCase() !== expected.data.toLowerCase()) throw new Error(`Deployment bytecode does not match the supplied ${name} artifact`);
       verifiedDeployments.add(name);
       operation = `deploy ${name}`;
+      effectiveTarget = deployed;
+      verification = 'creation-bytecode';
     } else {
       const destination = getAddress(tx.to);
-      if (destination !== registry && destination !== marketplace) throw new Error('Export includes a transaction to an unrelated address');
-      const iface = destination === registry ? r.interface : m.interface;
-      const parsed = iface.parseTransaction({data: tx.data, value: tx.value});
-      if (!parsed) throw new Error('Transaction calldata is not a known contract operation');
-      operation = parsed.name;
+      if (destination === registry || destination === marketplace) {
+        const iface = destination === registry ? r.interface : m.interface;
+        const parsed = iface.parseTransaction({data: tx.data, value: tx.value});
+        if (!parsed) throw new Error('Transaction calldata is not a known contract operation');
+        operation = parsed.name;
+      } else {
+        // Smart wallets can route writes through an executor. An outer success
+        // is insufficient: require ABI-decodable logs emitted by our contracts.
+        // Report event evidence only; never claim to have decoded the wrapper.
+        if (!events.length) throw new Error('Export includes a transaction to an unrelated address without CardVault events');
+        if (item.contract && !events.some(event => event.address === getAddress(item.contract))) throw new Error('Exported target did not emit a verified CardVault event');
+        effectiveTarget = item.contract ? getAddress(item.contract) : null;
+        verification = 'contract-events-through-executor';
+        operation = `events: ${[...new Set(events.map(event => event.name))].join(', ')}`;
+      }
     }
-    if (item.contract && getAddress(item.contract) !== getAddress(tx.to ?? receipt.contractAddress)) throw new Error('Exported transaction destination differs from the chain');
-    receipts.push({hash: item.hash, operation, from: tx.from, to: tx.to, contractAddress: receipt.contractAddress, status: receipt.status, block: receipt.blockNumber, blockHash: receipt.blockHash, confirmations: block.number - receipt.blockNumber + 1, gasUsed: String(receipt.gasUsed), valueWei: String(tx.value)});
+    if (verification !== 'contract-events-through-executor' && item.contract && getAddress(item.contract) !== getAddress(effectiveTarget)) throw new Error('Exported transaction destination differs from the chain');
+    receipts.push({hash: item.hash, operation, verification, from: tx.from, to: tx.to, effectiveTarget, contractAddress: receipt.contractAddress, events, status: receipt.status, block: receipt.blockNumber, blockHash: receipt.blockHash, confirmations: block.number - receipt.blockNumber + 1, gasUsed: String(receipt.gasUsed), outerValueWei: String(tx.value)});
   }
   if ((await provider.getBlock(block.number))?.hash !== block.hash) throw new Error('Verification block changed; retry after the reorganization');
-  return {verifiedAt: new Date().toISOString(), chainId, version: 2, registry, marketplace, block: block.number, blockHash: block.hash, custodian, marketOwner, paused, runtimeCodeHashes: {registry: keccak256(registryCode), marketplace: keccak256(marketplaceCode)}, deploymentArtifactMatches: [...verifiedDeployments], transactions: receipts, limitations: ['Read-only RPC evidence; this does not prove who operated MetaMask or that physical delivery occurred.', 'Creation bytecode is matched only for deployment transactions present in this export; runtime hashes alone are not source verification.', 'Confirmation counts are recorded at the verification block and do not guarantee finality.']};
+  return {verifiedAt: new Date().toISOString(), chainId, version: 2, registry, marketplace, block: block.number, blockHash: block.hash, custodian, marketOwner, paused, runtimeCodeHashes: {registry: keccak256(registryCode), marketplace: keccak256(marketplaceCode)}, deploymentArtifactMatches: [...verifiedDeployments], transactions: receipts, limitations: ['Read-only RPC evidence; this does not prove who operated MetaMask or that physical delivery occurred.', 'Creation bytecode is matched only for deployment transactions present in this export; runtime hashes alone are not source verification.', 'Executor-routed transactions are verified by events emitted at the CardVault addresses; wrapper calldata, delegation authorization and every nested call are not independently verified. Outer value is not necessarily the purchase price.', 'Confirmation counts are recorded at the verification block and do not guarantee finality.']};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

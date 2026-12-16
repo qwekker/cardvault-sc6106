@@ -1,0 +1,80 @@
+{
+  "verifiedAt": "2026-12-16T01:37:04.353Z",
+  "chainId": 11155111,
+  "block": 12346529,
+  "blockHash": "0x83e6cfc403a4698606cd0e83ff2b39608dded78c42107e98b398e10f0b09280f",
+  "registry": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+  "marketplace": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+  "seller": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "buyer": "0xF72d3B36594dA7b06E3994112C8B1516e57cB3aA",
+  "tokenId": 1,
+  "priceWei": "1000000000000000",
+  "checks": [
+    {
+      "name": "Sepolia chain",
+      "passed": true
+    },
+    {
+      "name": "Canonical verification block",
+      "passed": true
+    },
+    {
+      "name": "Receipt is Released",
+      "passed": true
+    },
+    {
+      "name": "Certificate remains consumed",
+      "passed": true
+    },
+    {
+      "name": "Burned receipt has no owner",
+      "passed": true
+    },
+    {
+      "name": "Listing cleared",
+      "passed": true
+    },
+    {
+      "name": "Seller credit cleared",
+      "passed": true
+    },
+    {
+      "name": "Marketplace balance cleared",
+      "passed": true
+    },
+    {
+      "name": "One sale for token 1 at 0.001 test ETH from A to B",
+      "passed": true
+    },
+    {
+      "name": "Atomic receipt transfer from A to B",
+      "passed": true
+    },
+    {
+      "name": "Buyer requested the synthetic reference",
+      "passed": true
+    },
+    {
+      "name": "Request, acceptance and release occurred in order",
+      "passed": true
+    },
+    {
+      "name": "Release contains the synthetic delivery proof",
+      "passed": true
+    },
+    {
+      "name": "Burn event belongs to release transaction",
+      "passed": true
+    },
+    {
+      "name": "Seller withdrew exactly 0.001 test ETH to A",
+      "passed": true
+    },
+    {
+      "name": "Verification block unchanged at end",
+      "passed": true
+    }
+  ],
+  "transactionCount": 12,
+  "limitations": "Synthetic card and delivery proof; no real shipment, independent participant study or completed course presentation is claimed."
+}

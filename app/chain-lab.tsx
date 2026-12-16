@@ -12,15 +12,15 @@ const ethereum=()=>(window as unknown as {ethereum?:Injected}).ethereum;
 const same=(a:string,b:string)=>!!a&&a.toLowerCase()===b.toLowerCase();
 const storageKey=(chain:number)=>`cardvault-v2-contracts-${chain}`;
 function explain(e:unknown){const err=e as {shortMessage?:string;reason?:string;message?:string;code?:string|number};return err.code==='ACTION_REJECTED'||err.code===4001?'已取消钱包操作。':err.reason||err.shortMessage||err.message||'操作失败，请刷新后重试';}
-export default function ChainLab(){
+export default function ChainLab({assetBase='/'}:{assetBase?:string}){
  const [account,setAccount]=useState(''),[chain,setChain]=useState(0),[config,setConfig]=useState<ChainConfig>(emptyConfig),[inputs,setInputs]=useState<ChainConfig>(emptyConfig);
  const [assets,setAssets]=useState<Asset[]>([]),[credit,setCredit]=useState('0'),[admin,setAdmin]=useState(''),[marketAdmin,setMarketAdmin]=useState(''),[paused,setPaused]=useState(false);
  const [busy,setBusy]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState(''),[history,setHistory]=useState<Evidence[]>([]);
  const [view,setView]=useState<'market'|'collection'|'custody'|'setup'>('market'),[search,setSearch]=useState(''),[selected,setSelected]=useState<number|null>(null);
- const [price,setPrice]=useState('0.01'),[beneficiary,setBeneficiary]=useState(''),[reference,setReference]=useState(''),[deliveryProof,setDeliveryProof]=useState('');
+ const [price,setPrice]=useState('0.001'),[beneficiary,setBeneficiary]=useState(''),[reference,setReference]=useState(''),[deliveryProof,setDeliveryProof]=useState('');
  const [meta,setMeta]=useState<CardMetadata>({name:'Pikachu demo',grader:'PSA',grade:'10',certificate:'DEMO-1001',category:'pokemon',year:'2024'});
  const arts=useRef<Record<string,Art>>({}),session=useRef(0),inFlight=useRef(false);
- const artifact=async(name:string)=>{if(!arts.current[name]){const res=await fetch(`/contracts/${name}.json`);if(!res.ok)throw new Error('合约构建产物不可用');arts.current[name]=await res.json();}return arts.current[name];};
+ const artifact=async(name:string)=>{if(!arts.current[name]){const res=await fetch(`${assetBase}contracts/${name}.json`);if(!res.ok)throw new Error('合约构建产物不可用');arts.current[name]=await res.json();}return arts.current[name];};
  const provider=()=>{const e=ethereum();if(!e)throw new Error('请在安装了 MetaMask 的浏览器中打开此网站。');return new BrowserProvider(e,undefined,{cacheTimeout:-1});};
  const save=(c:ChainConfig,n:number)=>{setConfig(c);setInputs(c);localStorage.setItem(storageKey(n),JSON.stringify(c));};
  async function read(c:ChainConfig,p:BrowserProvider,a:string,generation=session.current){
@@ -40,9 +40,9 @@ export default function ChainLab(){
   try{const p=provider(),n=Number((await p.getNetwork()).chainId);if(!isTestChain(n))throw new Error('只允许测试链，主网交易已禁用');if(!account||n!==chain||!same(await(await p.getSigner()).getAddress(),account))throw new Error('钱包账户或网络已变化，请重新连接');await fn(p);}catch(e){setError(explain(e));}finally{inFlight.current=false;setBusy('');}
  }
  async function connect(){
-  if(inFlight.current)return;inFlight.current=true;setBusy('连接钱包');setError('');
+  if(inFlight.current)return;inFlight.current=true;setBusy('连接钱包');setError('');setNotice('');
   try{const p=provider();await p.send('eth_requestAccounts',[]);const generation=++session.current;const a=await(await p.getSigner()).getAddress(),n=Number((await p.getNetwork()).chainId);if(generation!==session.current)return;setAccount(a);setChain(n);setBeneficiary(a);setAssets([]);setAdmin('');setCredit('0');
-   let c=emptyConfig;try{const local=localStorage.getItem(storageKey(n));if(local)c=JSON.parse(local);else{const published=await(await fetch('/deployments/current.json')).json() as ChainConfig & {chainId:number};if(published.chainId===n&&published.registry&&published.marketplace)c=published;}}catch{/* Missing optional saved deployment leaves setup available. */}
+   let c=emptyConfig;try{const local=localStorage.getItem(storageKey(n));if(local)c=JSON.parse(local);else{const published=await(await fetch(`${assetBase}deployments/current.json`)).json() as ChainConfig & {chainId:number};if(published.chainId===n&&published.registry&&published.marketplace)c=published;}}catch{/* Missing optional saved deployment leaves setup available. */}
    setConfig(c);setInputs(c);if(!isTestChain(n))throw new Error('请在 MetaMask 切换到 Sepolia；本站不会发送主网交易');
    if(c.registry&&c.marketplace)await read(c,p,a,generation);else setView('setup');
   }catch(e){setError(explain(e));}finally{inFlight.current=false;setBusy('');}

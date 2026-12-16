@@ -1,0 +1,399 @@
+{
+  "verifiedAt": "2026-12-16T01:35:08.778Z",
+  "chainId": 11155111,
+  "version": 2,
+  "registry": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+  "marketplace": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+  "block": 12346529,
+  "blockHash": "0x83e6cfc403a4698606cd0e83ff2b39608dded78c42107e98b398e10f0b09280f",
+  "custodian": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "marketOwner": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "paused": false,
+  "runtimeCodeHashes": {
+    "registry": "0x9027d63e56c85b03d386696f777ed34444ebcf76094fb1a7204d38a7528c8320",
+    "marketplace": "0x49f750a2c55316301f46d1109d5f18ab0d4d715ffc52353d847d560b57a3e793"
+  },
+  "deploymentArtifactMatches": [
+    "CardMarketplace",
+    "CardRegistry"
+  ],
+  "transactions": [
+    {
+      "hash": "0x2f5fb769eafecad4a97090e7e031702fe468e7d09850022acff173cb3c0c173e",
+      "operation": "withdrawProceeds",
+      "verification": "calldata",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "effectiveTarget": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+          "name": "ProceedsWithdrawn",
+          "index": 7,
+          "topics": [
+            "0x3eab9245288923bdc2f009594c02746febfdd320faf123e203eeb67223aa1222",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000038d7ea4c68000"
+        }
+      ],
+      "status": 1,
+      "block": 12346527,
+      "blockHash": "0x59d13b58230f46fe0676d4d8a91919647885cf803bcee9562c355b062637a2eb",
+      "confirmations": 3,
+      "gasUsed": "43784",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0x189015778b3a1e2fd314eeae362a190a2275621b6185f86047b447626901594b",
+      "operation": "events: Transfer, Released",
+      "verification": "contract-events-through-executor",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "Transfer",
+          "index": 194,
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000f72d3b36594da7b06e3994112c8b1516e57cb3aa",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "Released",
+          "index": 195,
+          "topics": [
+            "0x5c0bdfa68efa4524cbec5ecdfac9e90abd190ad2bce5c66d61c406f4a9dfa0e4",
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x000000000000000000000000f72d3b36594da7b06e3994112c8b1516e57cb3aa"
+          ],
+          "data": "0x38a7cc607ee76e84ed01de29ca96c85dbecaf4184a135d46f5479e634748fbf0"
+        }
+      ],
+      "status": 1,
+      "block": 12346522,
+      "blockHash": "0x55f88e20ee8579d90374a1f4fd0910bad23dac8e345139803ea5b744672a2e00",
+      "confirmations": 8,
+      "gasUsed": "218738",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0xce86cda5e50592111b38aaad02d3e69d884945ff2093f1a6b0cb1d3e4e070628",
+      "operation": "prepareWithdrawal",
+      "verification": "calldata",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "effectiveTarget": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "WithdrawalPrepared",
+          "index": 359,
+          "topics": [
+            "0x3c41820e270fc2eadbb049f7e70a94504f8b24ae82273876bca8a2da89052fbe",
+            "0x0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346519,
+      "blockHash": "0x2d4446f7158f9300f55d393014cceaea195c0a7323a0b326845aa24f8cde1d0c",
+      "confirmations": 11,
+      "gasUsed": "31320",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0x484d46be8bfcbac18a95bf9237f7989f2841b9014255b8fb59bba5005401b9c3",
+      "operation": "events: WithdrawalRequested",
+      "verification": "contract-events-through-executor",
+      "from": "0xF72d3B36594dA7b06E3994112C8B1516e57cB3aA",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "WithdrawalRequested",
+          "index": 51,
+          "topics": [
+            "0x86f639b3389936e004f5d889311833fda87dd84b173054ef2d2d9e206a9499a9",
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x000000000000000000000000f72d3b36594da7b06e3994112c8b1516e57cb3aa"
+          ],
+          "data": "0xbf1c68eb7fcfbb54f77a88636b9ed7a5698700f86435a10f83109f62e0d8184d"
+        }
+      ],
+      "status": 1,
+      "block": 12346514,
+      "blockHash": "0xc90fed4ef84cec6ed18362949fbe2319bbe826bb26b94d3fdcde46051c077537",
+      "confirmations": 16,
+      "gasUsed": "322096",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0x71151e101c0c03a044a3843ac5957cb526f6fa23953fc96a465ffc0824039d56",
+      "operation": "buy",
+      "verification": "calldata",
+      "from": "0xF72d3B36594dA7b06E3994112C8B1516e57cB3aA",
+      "to": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "effectiveTarget": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "Transfer",
+          "index": 2,
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x000000000000000000000000f72d3b36594da7b06e3994112c8b1516e57cb3aa",
+            "0x0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+          "name": "Purchased",
+          "index": 3,
+          "topics": [
+            "0x3fb02bfbf01f7dc3a4c6903acc6b06ca1d9af7647282593f46cbacefc288b602",
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x000000000000000000000000f72d3b36594da7b06e3994112c8b1516e57cb3aa"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000038d7ea4c68000"
+        }
+      ],
+      "status": 1,
+      "block": 12346509,
+      "blockHash": "0x3435ebd42e1f1b626da6bcb519c7a3ea1e5be085369e937f2b3fceee7363b8e9",
+      "confirmations": 21,
+      "gasUsed": "290545",
+      "outerValueWei": "1000000000000000"
+    },
+    {
+      "hash": "0x24229c2f236afe686d59a7b91d7b0926e270334974a1a670151cb43d515bf135",
+      "operation": "events: Listed",
+      "verification": "contract-events-through-executor",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+          "name": "Listed",
+          "index": 2,
+          "topics": [
+            "0x50955776c5778c3b7d968d86d8c51fb6b29a7a74c20866b533268e209fc08343",
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000038d7ea4c68000"
+        }
+      ],
+      "status": 1,
+      "block": 12346497,
+      "blockHash": "0x5586878114a89ed189bbeeaec5aa1d283b634607fa02929941f37584d3ebbcd1",
+      "confirmations": 33,
+      "gasUsed": "440608",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0x29d09f5c86d172d8a9b338fc6a7c884bd312d5278a3aa432353bc7e10be8c3f5",
+      "operation": "events: Cancelled",
+      "verification": "contract-events-through-executor",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+          "name": "Cancelled",
+          "index": 31,
+          "topics": [
+            "0xc41d93b8bfbf9fd7cf5bfe271fd649ab6a6fec0ea101c23b82a2a28eca2533a9",
+            "0x0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346492,
+      "blockHash": "0xde78c64405bf5c3bb27ca9d8ec4e5fe46426109fbfca7d90b07328612353b2af",
+      "confirmations": 38,
+      "gasUsed": "215808",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0x60347133c1cf276dad29e47e1e938c589f2297f9cec52ccc63fc602042504e8e",
+      "operation": "events: Listed",
+      "verification": "contract-events-through-executor",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+          "name": "Listed",
+          "index": 3,
+          "topics": [
+            "0x50955776c5778c3b7d968d86d8c51fb6b29a7a74c20866b533268e209fc08343",
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000002386f26fc10000"
+        }
+      ],
+      "status": 1,
+      "block": 12346476,
+      "blockHash": "0x06ab71d94988835f27b919f1ad71b9bf7dbbbd660a1df6f66d441cbdfc8efaef",
+      "confirmations": 54,
+      "gasUsed": "440596",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0x0991637bcc3496620cbf7532d13b3829c7d46a1091519f582d2f33db20a4c6e6",
+      "operation": "events: Transfer, Registered",
+      "verification": "contract-events-through-executor",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "Transfer",
+          "index": 0,
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0x0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "data": "0x"
+        },
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "Registered",
+          "index": 1,
+          "topics": [
+            "0xd62c7bd2779dc6ebe426bed623399b1fc1d190c063eadefcffffb1efe6f253ef",
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169",
+            "0xf5d1b0da8e48274d7958ec918f8dad32a1a498e50ed03494e431fc849c79d405"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346472,
+      "blockHash": "0x50e1bf7a2657ba940cf94e1874bcc7d53cc83be6f00c994e84c27360e9a6e0b2",
+      "confirmations": 58,
+      "gasUsed": "1695902",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0x027d3456f0345f5b5ab89cc57d0e82ab043e3d92a7837acd7b93498fd5bf1766",
+      "operation": "events: MarketplaceConfigured",
+      "verification": "contract-events-through-executor",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "MarketplaceConfigured",
+          "index": 0,
+          "topics": [
+            "0x0144fdc246f5220195868b052159ff7be17670b6dcf909c710df6000c4f21066",
+            "0x000000000000000000000000fdcd5cb78c864c3424e2bd1597bbb9542b4e52b5"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346470,
+      "blockHash": "0x21e5da70a7f614906d77accb80752440ec54eeffcffb3191f86c2938a4caaeaf",
+      "confirmations": 60,
+      "gasUsed": "354971",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0xf1fd11675212c5d396f6b0bf8024baf8ea40e699f0a183bfc339ad3cd53a1405",
+      "operation": "deploy CardMarketplace",
+      "verification": "creation-bytecode",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": null,
+      "effectiveTarget": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "contractAddress": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "events": [
+        {
+          "address": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+          "name": "OwnershipTransferred",
+          "index": 0,
+          "topics": [
+            "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346469,
+      "blockHash": "0xfae8082d00a8f32dc4d82025d8bb31dcfb0e7f6f5f6573b6053a2c929cb5d643",
+      "confirmations": 61,
+      "gasUsed": "5040748",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0xf3ae7ae47100d7b88e7eff0621d214eb0210779ea2fe26ffcc2f44fa680e59c9",
+      "operation": "deploy CardRegistry",
+      "verification": "creation-bytecode",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": null,
+      "effectiveTarget": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "contractAddress": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "OwnershipTransferred",
+          "index": 9,
+          "topics": [
+            "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346468,
+      "blockHash": "0x72d7606a6f9fbf97c4ecc368b93fa7e3a1b12bdcce407675bb9aea5c9bb4c470",
+      "confirmations": 62,
+      "gasUsed": "14473019",
+      "outerValueWei": "0"
+    }
+  ],
+  "limitations": [
+    "Read-only RPC evidence; this does not prove who operated MetaMask or that physical delivery occurred.",
+    "Creation bytecode is matched only for deployment transactions present in this export; runtime hashes alone are not source verification.",
+    "Executor-routed transactions are verified by events emitted at the CardVault addresses; wrapper calldata, delegation authorization and every nested call are not independently verified. Outer value is not necessarily the purchase price.",
+    "Confirmation counts are recorded at the verification block and do not guarantee finality."
+  ]
+}

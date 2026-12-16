@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit",
     "db:local": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_silly_gressill.sql",
     "evaluate": "node scripts/evaluate.mjs",
-    "check": "npm run contracts:compile && npm test && npm run typecheck && npm run evaluate"
+    "check": "npm run contracts:compile && npm test && npm run typecheck && npm run evaluate",
+    "build:demo": "vite build --config vite.demo.config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

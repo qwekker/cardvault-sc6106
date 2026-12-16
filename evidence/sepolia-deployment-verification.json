@@ -1,0 +1,111 @@
+{
+  "verifiedAt": "2026-12-16T01:25:43.519Z",
+  "chainId": 11155111,
+  "version": 2,
+  "registry": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+  "marketplace": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+  "block": 12346486,
+  "blockHash": "0xf87a2d97b93ecabcd4521f522879afc72661ef313630d06d8cfb41385e7a9df4",
+  "custodian": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "marketOwner": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+  "paused": false,
+  "runtimeCodeHashes": {
+    "registry": "0x9027d63e56c85b03d386696f777ed34444ebcf76094fb1a7204d38a7528c8320",
+    "marketplace": "0x49f750a2c55316301f46d1109d5f18ab0d4d715ffc52353d847d560b57a3e793"
+  },
+  "deploymentArtifactMatches": [
+    "CardRegistry",
+    "CardMarketplace"
+  ],
+  "transactions": [
+    {
+      "hash": "0xf3ae7ae47100d7b88e7eff0621d214eb0210779ea2fe26ffcc2f44fa680e59c9",
+      "operation": "deploy CardRegistry",
+      "verification": "creation-bytecode",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": null,
+      "effectiveTarget": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "contractAddress": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "OwnershipTransferred",
+          "index": 9,
+          "topics": [
+            "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346468,
+      "blockHash": "0x72d7606a6f9fbf97c4ecc368b93fa7e3a1b12bdcce407675bb9aea5c9bb4c470",
+      "confirmations": 19,
+      "gasUsed": "14473019",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0xf1fd11675212c5d396f6b0bf8024baf8ea40e699f0a183bfc339ad3cd53a1405",
+      "operation": "deploy CardMarketplace",
+      "verification": "creation-bytecode",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": null,
+      "effectiveTarget": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "contractAddress": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+      "events": [
+        {
+          "address": "0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5",
+          "name": "OwnershipTransferred",
+          "index": 0,
+          "topics": [
+            "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x0000000000000000000000000258e85f725f2d17f87f0f25984a7fd503448169"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346469,
+      "blockHash": "0xfae8082d00a8f32dc4d82025d8bb31dcfb0e7f6f5f6573b6053a2c929cb5d643",
+      "confirmations": 18,
+      "gasUsed": "5040748",
+      "outerValueWei": "0"
+    },
+    {
+      "hash": "0x027d3456f0345f5b5ab89cc57d0e82ab043e3d92a7837acd7b93498fd5bf1766",
+      "operation": "events: MarketplaceConfigured",
+      "verification": "contract-events-through-executor",
+      "from": "0x0258E85f725F2d17f87f0f25984A7FD503448169",
+      "to": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+      "effectiveTarget": null,
+      "contractAddress": null,
+      "events": [
+        {
+          "address": "0x929b9463FD4186617c52d149c67BE678767Ab0f3",
+          "name": "MarketplaceConfigured",
+          "index": 0,
+          "topics": [
+            "0x0144fdc246f5220195868b052159ff7be17670b6dcf909c710df6000c4f21066",
+            "0x000000000000000000000000fdcd5cb78c864c3424e2bd1597bbb9542b4e52b5"
+          ],
+          "data": "0x"
+        }
+      ],
+      "status": 1,
+      "block": 12346470,
+      "blockHash": "0x21e5da70a7f614906d77accb80752440ec54eeffcffb3191f86c2938a4caaeaf",
+      "confirmations": 17,
+      "gasUsed": "354971",
+      "outerValueWei": "0"
+    }
+  ],
+  "limitations": [
+    "Read-only RPC evidence; this does not prove who operated MetaMask or that physical delivery occurred.",
+    "Creation bytecode is matched only for deployment transactions present in this export; runtime hashes alone are not source verification.",
+    "Executor-routed transactions are verified by events emitted at the CardVault addresses; wrapper calldata, delegation authorization and every nested call are not independently verified. Outer value is not necessarily the purchase price.",
+    "Confirmation counts are recorded at the verification block and do not guarantee finality."
+  ]
+}
