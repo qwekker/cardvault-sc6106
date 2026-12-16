@@ -1,0 +1,13 @@
+import {JsonRpcProvider,Wallet,ContractFactory} from 'ethers';
+import fs from 'node:fs';
+if(!process.env.RPC_URL||!process.env.DEPLOYER_PRIVATE_KEY)throw new Error('Set RPC_URL and DEPLOYER_PRIVATE_KEY in your shell. Never commit a key.');
+const provider=new JsonRpcProvider(process.env.RPC_URL);const network=await provider.getNetwork();
+if(![11155111n,31337n,1337n].includes(network.chainId))throw new Error('Only Sepolia and local test chains are permitted');
+const signer=new Wallet(process.env.DEPLOYER_PRIVATE_KEY,provider);
+const artifact=n=>JSON.parse(fs.readFileSync(`public/contracts/${n}.json`,'utf8'));
+const r=artifact('CardRegistry'),m=artifact('CardMarketplace');
+const registry=await new ContractFactory(r.abi,r.bytecode,signer).deploy();await registry.waitForDeployment();
+const market=await new ContractFactory(m.abi,m.bytecode,signer).deploy(await registry.getAddress());await market.waitForDeployment();
+await(await registry.setMarketplace(await market.getAddress())).wait();
+const result={chainId:Number(network.chainId),registry:await registry.getAddress(),marketplace:await market.getAddress()};
+fs.mkdirSync('deployments',{recursive:true});fs.writeFileSync(`deployments/${network.chainId}.json`,JSON.stringify(result,null,2));console.log(result);
