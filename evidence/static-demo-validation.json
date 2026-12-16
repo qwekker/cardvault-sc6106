@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-16",
+  "url": "http://127.0.0.1:4173/cardvault-demo/",
+  "publicDeployment": false,
+  "checks": {
+    "httpStatus": 200,
+    "typecheck": "passed",
+    "staticProductionBuild": "passed",
+    "chromeMetaMaskConnect": "passed",
+    "preloadedSepoliaPairRead": "passed",
+    "sellerCreditAfterPayout": "0.0 test ETH",
+    "connectionNotice": "钱包已连接。",
+    "visibleLayout": "Inspected Chrome native screenshot with MetaMask side panel"
+  },
+  "limitations": "Local static preview only. No additional signed transaction was sent from this build; the same wallet component completed the earlier Sepolia lifecycle."
+}

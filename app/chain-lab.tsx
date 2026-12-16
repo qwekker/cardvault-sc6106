@@ -45,6 +45,7 @@ export default function ChainLab({assetBase='/'}:{assetBase?:string}){
    let c=emptyConfig;try{const local=localStorage.getItem(storageKey(n));if(local)c=JSON.parse(local);else{const published=await(await fetch(`${assetBase}deployments/current.json`)).json() as ChainConfig & {chainId:number};if(published.chainId===n&&published.registry&&published.marketplace)c=published;}}catch{/* Missing optional saved deployment leaves setup available. */}
    setConfig(c);setInputs(c);if(!isTestChain(n))throw new Error('请在 MetaMask 切换到 Sepolia；本站不会发送主网交易');
    if(c.registry&&c.marketplace)await read(c,p,a,generation);else setView('setup');
+   if(generation===session.current)setNotice('钱包已连接。');
   }catch(e){setError(explain(e));}finally{inFlight.current=false;setBusy('');}
  }
  useEffect(()=>{const e=ethereum();const invalidate=()=>{session.current++;setAccount('');setAssets([]);setAdmin('');setMarketAdmin('');setCredit('0');setSelected(null);setNotice('账户或网络已变化，请重新连接钱包。');};e?.on?.('accountsChanged',invalidate);e?.on?.('chainChanged',invalidate);e?.on?.('disconnect',invalidate);return()=>{e?.removeListener?.('accountsChanged',invalidate);e?.removeListener?.('chainChanged',invalidate);e?.removeListener?.('disconnect',invalidate);};},[]);

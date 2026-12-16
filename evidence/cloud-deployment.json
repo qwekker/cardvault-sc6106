@@ -20,5 +20,12 @@
     "status": "rejected",
     "httpStatus": 422,
     "reason": "Current plan does not support GitHub Pages for this private repository."
+  },
+  "staticFallback": {
+    "status": "built-and-locally-verified-awaiting-public-repository-decision",
+    "basePath": "/cardvault-demo/",
+    "plannedRepository": "qwekker/cardvault-demo",
+    "sourceRepositoryVisibility": "private",
+    "publicationPerformed": false
   }
 }

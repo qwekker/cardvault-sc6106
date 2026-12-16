@@ -11,7 +11,7 @@ Owner identified by the user: Du Zhuotong. Deadline has not been supplied. GitHu
 | Public cloud deployment | Local V2 production build passed; older private Site exists | Pending: Sites connection failures prevented V2 upload and public access |
 | 10–15 page report | Technical report in submission bundle | 12-page draft, updated with Sepolia evidence; owner review pending |
 | Five diagram types | docs/diagrams: architecture, interaction, data, process, UI | Included |
-| GitHub repository and history | qwekker/cardvault-sc6106, actual Git history, CI, contribution record | Pushed; CI passed on 518c678; private repository requires reviewer access |
+| GitHub repository and history | qwekker/cardvault-sc6106, actual Git history, CI, contribution record | Pushed; CI passed on 0594072; private repository requires reviewer access |
 | Contract deployment details | evidence/local-evaluation.json, frontend evidence export | 12 Sepolia receipts and creation-bytecode checks recorded in docs/SEPOLIA.md |
 | Testing report | docs/TESTING.md and separate Word report | Local suite and MetaMask happy path complete; remaining cases and user study explicit |
 | Slides | Editable presentation in submission bundle | Draft |
