@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-16",
+  "environment": "Local vinext development server; in-app browser",
+  "language": "English, with Chinese rendering also observed",
+  "checks": {
+    "defaultGallery": "PSA primary section before CGC extension",
+    "originalsLoaded": 14,
+    "psaFilterCards": 5,
+    "cgcFilterCards": 2,
+    "comparableGroups": 6,
+    "tatumGroupCards": 2,
+    "pikachuGradesSeparate": true,
+    "certificateSearch": "165219754 returned Captain Pikachu PSA 10 only",
+    "psaIntakePreset": "165219754",
+    "cgcIntakePresets": [
+      "6182059001: card grade 8, Auto 10 in variant",
+      "6180013048: Pristine 10, category other"
+    ],
+    "unconnectedMintDisabled": true,
+    "frontBackSwitch": true,
+    "photoDialog": true,
+    "mobileViewport": {
+      "width": 390,
+      "height": 844,
+      "horizontalOverflow": false
+    },
+    "browserConsoleErrors": []
+  },
+  "automatedTests": {
+    "passed": 37,
+    "failed": 0
+  },
+  "limitations": "UI tests did not register, list, purchase or redeem these catalog cards. Existing Sepolia lifecycle evidence is unchanged."
+}

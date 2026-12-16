@@ -1,4 +1,4 @@
-export type CardMetadata = {name:string; grader:string; grade:string; certificate:string; category:'pokemon'|'sports'; year:string};
+export type CardMetadata = {name:string; grader:string; grade:string; certificate:string; category:'pokemon'|'sports'|'other'; year:string};
 export type ChainConfig = {registry:string; marketplace:string};
 export const isTestChain = (id:number) => [11155111,31337,1337].includes(id);
 export const networkLabel = (id:number) => id===11155111?'Sepolia':id?`Local ${id}`:'未连接';
@@ -13,6 +13,6 @@ export function encodeMetadata(meta:CardMetadata){
 export function decodeMetadata(uri:string,id:number):CardMetadata{
  const fallback:CardMetadata={name:`寄存凭证 #${id}`,grader:'—',grade:'—',certificate:'—',category:'pokemon',year:''};
  if(!uri.startsWith('data:application/json,')||uri.length>2048)return fallback;
- try{const v=JSON.parse(decodeURIComponent(uri.slice(22)));for(const k of ['name','grader','grade','certificate','year'] as const)if(typeof v[k]==='string')fallback[k]=v[k].slice(0,100);if(v.category==='sports')fallback.category='sports';}catch{/* Untrusted metadata falls back to token identity. */}
+ try{const v=JSON.parse(decodeURIComponent(uri.slice(22)));for(const k of ['name','grader','grade','certificate','year'] as const)if(typeof v[k]==='string')fallback[k]=v[k].slice(0,100);if(v.category==='sports'||v.category==='other')fallback.category=v.category;}catch{/* Untrusted metadata falls back to token identity. */}
  return fallback;
 }

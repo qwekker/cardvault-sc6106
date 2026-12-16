@@ -1,0 +1,90 @@
+{
+  "description": "User-supplied original photos, copied without image changes. No custody, sale or chain transaction is asserted by this catalog.",
+  "cards": 7,
+  "photos": [
+    {
+      "sourceFile": "145137026-front.jpg",
+      "publicPath": "/cards/psa-145137026-front.jpg",
+      "bytes": 2863311,
+      "sha256": "b1cdf775affc27cb32d53300a8156fffa826935f878bfc299995a09832e3d361"
+    },
+    {
+      "sourceFile": "145137026-back.jpg",
+      "publicPath": "/cards/psa-145137026-back.jpg",
+      "bytes": 1821480,
+      "sha256": "34371f9a21a7a78e83e2014e85ec6754b0423345571a71f6133e1a5dfbe2b16c"
+    },
+    {
+      "sourceFile": "145137027-front.jpg",
+      "publicPath": "/cards/psa-145137027-front.jpg",
+      "bytes": 2821300,
+      "sha256": "76edba636e9e9ae5b86f8ed405106bd6c4577b1f0a12fbac57c61e41fa0d74ed"
+    },
+    {
+      "sourceFile": "145137027-back.jpg",
+      "publicPath": "/cards/psa-145137027-back.jpg",
+      "bytes": 1874825,
+      "sha256": "8ead9b61a947de18b9f91a9aa1b21d961032c31caa2d73fa66ec14210550cfdd"
+    },
+    {
+      "sourceFile": "165219754-front.jpg",
+      "publicPath": "/cards/psa-165219754-front.jpg",
+      "bytes": 3466273,
+      "sha256": "386104987a7aefd3582a7d00a7be383e5c7879579bc154eb75977dff53fc02ee"
+    },
+    {
+      "sourceFile": "165219754-back.jpg",
+      "publicPath": "/cards/psa-165219754-back.jpg",
+      "bytes": 3681864,
+      "sha256": "f236bd59f4eec7d5cf82f6b81b7b3f51cd4a3267afbceaddebed19a4a3416c12"
+    },
+    {
+      "sourceFile": "165219755-front.jpg",
+      "publicPath": "/cards/psa-165219755-front.jpg",
+      "bytes": 3464585,
+      "sha256": "008e43a3f9d2fde6a7e4053fcfd528add42bff7f5e775743c3204bfee0117dd8"
+    },
+    {
+      "sourceFile": "165219755-back.jpg",
+      "publicPath": "/cards/psa-165219755-back.jpg",
+      "bytes": 3699928,
+      "sha256": "fa4cbbbf3c66ae8909bb525752163f8945c5dc46ef030bc92cdead8b19c3ab87"
+    },
+    {
+      "sourceFile": "165219759-front.jpg",
+      "publicPath": "/cards/psa-165219759-front.jpg",
+      "bytes": 3463510,
+      "sha256": "ec5063adf24f2f550499067090a8aa4448a73562c8d6b3ce43986f7dfdd30355"
+    },
+    {
+      "sourceFile": "165219759-back.jpg",
+      "publicPath": "/cards/psa-165219759-back.jpg",
+      "bytes": 3901448,
+      "sha256": "0c30b4f106e912614a6d65bd1f6242307146dd6dde2596473596eed245a23fa4"
+    },
+    {
+      "sourceFile": "ba1e3a2df30044d163f95596a3e0522c.jpg",
+      "publicPath": "/cards/cgc-6180013048-front.jpg",
+      "bytes": 4446383,
+      "sha256": "c064ec45d9258f0ab1ebfc857936e3ce6ec2cbeab719055b7d8777a3bb6ed9c2"
+    },
+    {
+      "sourceFile": "8c0bd6988ded5d0f9b2865558a31c9df.jpg",
+      "publicPath": "/cards/cgc-6180013048-back.jpg",
+      "bytes": 4682785,
+      "sha256": "4aedc55bbadb5d2c22198212f6c75b542246b30d789ad6a6473ccaa1eec60fad"
+    },
+    {
+      "sourceFile": "eb1c277796dd3817492106232b3b9a60.jpg",
+      "publicPath": "/cards/cgc-6182059001-front.jpg",
+      "bytes": 6290939,
+      "sha256": "db327466f6aa8efd0f1dded7a94a10e627c12258f4dcbf3590ec5c0bef334a97"
+    },
+    {
+      "sourceFile": "d9fb727b01189fafb1b040442821e4f1.jpg",
+      "publicPath": "/cards/cgc-6182059001-back.jpg",
+      "bytes": 6610285,
+      "sha256": "1405cc282940019a88c36469a1f16110a1c2257d60116d25a6cf925f50a6077c"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ Bilingual graded-card consignment DApp with fixed-price trading, 95/3/2 clearing
 
 - [V3 specification and security model](docs/V3.md)
 - [Bilingual V3 user manual](docs/USER-MANUAL-V3.md)
+- [PSA-first photo catalog and CGC demonstration](docs/CARD-PHOTOS.md): seven cards, fourteen original photos, six comparable groups; no wallet required for browsing.
 - V3 source: `contracts/CardRegistryV3.sol`, `contracts/CardMarketplaceV3.sol`, `app/chain-lab-v3.tsx`.
 - `npm run check` runs both historical V2 and new V3 tests and local evaluations; `npm run build` builds the Worker; `npm run build:demo` builds the static wallet app.
 - Analytics: D1 migration `drizzle/0001_hot_starhawk.sql`; `POST /api/analytics` synchronizes confirmed on-chain events. `npm run index:v3` builds a SQLite-backed static snapshot after a verified V3 manifest is configured.
