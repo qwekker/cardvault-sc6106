@@ -1,0 +1,15 @@
+{
+  "projectId": "appgprj_6b21d53a08248191950ad92ec070cd95",
+  "deploymentId": "appgdep_6b21fb15584881918a8c17a5cbc8fa38",
+  "versionId": "appgprj_6b21d53a08248191950ad92ec070cd95~appgver_9df0c0ed25808191b692a7101aac6f8a",
+  "sourceCommit": "695fb784f01a9dbab51675bf57095080e55f095e",
+  "status": "succeeded",
+  "url": "https://cardvault-graded-collection.qwek5605.chatgpt.site",
+  "audience": "public",
+  "publishedAt": "2026-12-16T02:44:58.603481+00:00",
+  "browserCheck": "V3 Chinese wallet homepage observed after reload",
+  "audienceAuthorizedByParticipant": true,
+  "anonymousHttpStatus": 200,
+  "anonymousV3HtmlVerified": true,
+  "accessUpdatedAt": "2026-12-16T02:49:55.803768+00:00"
+}
