@@ -9,9 +9,12 @@ Run date: 16 December 2026. Environment: Node.js 24.22.3 on macOS, solc 0.8.30, 
 - 8 Solidity/EVM tests: authorized/canonical registration and uniqueness after burn; unauthorized listing/configuration/settlement; exact-price atomic sale and pull payment; forbidden ERC-721 bypass; withdrawal permissions and burn finality; pause with exits; acceptance locking cancellation; failed recipient and reentrancy.
 - 8 simulator domain tests: ownership/balance conservation, stale prices, role and inventory checks, duplicate certificates, holder restrictions, withdrawal lifecycle, shipping validation, invalid monetary values.
 - 2 frontend helper tests: metadata parsing/size and test-network whitelist.
-- Result: 18 passed, 0 failed. Raw TAP is in `evidence/tests.tap`. Native Ganache extensions were unavailable under Node 24 and fell back to JavaScript; the tests still completed.
+- 1 evidence-verifier integration test: verifies deployment bytecode and association, and rejects chain mismatches, duplicate receipts, altered artifacts and unrelated transfers.
+- Result: 19 passed, 0 failed. Raw TAP is in `evidence/tests.tap`. Native Ganache extensions were unavailable under Node 24 and fell back to JavaScript; the tests still completed.
 
 The count describes named tests, not exhaustive code coverage. No coverage percentage, audit assurance or mainnet safety is inferred.
+
+GitHub Actions runs compilation, all tests, type checking, local lifecycle measurement and a production build. Its artifact contains the runner's `tests.tap` and local evaluation; these remain local-chain evidence even when run on GitHub.
 
 ## Independent local lifecycle measurement
 

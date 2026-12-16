@@ -40,7 +40,7 @@ npm run check
 npm run build
 ```
 
-`check` compiles contracts, runs 18 tests, type-checks and executes an independent measured lifecycle. `evidence/tests.tap` is the recorded test run; `evidence/local-evaluation.json` contains 10 local transaction receipts and 13 assertions. `npm run evaluate` rewrites that local evaluation with fresh ephemeral addresses. Ganache may fall back to JavaScript native bindings on Node 24.
+`check` compiles contracts, runs 19 tests, type-checks and executes an independent measured lifecycle. `evidence/tests.tap` is the recorded test run; `evidence/local-evaluation.json` contains 10 local transaction receipts and 13 assertions. `npm run evaluate` rewrites that local evaluation with fresh ephemeral addresses. Ganache may fall back to JavaScript native bindings on Node 24.
 
 ## Wallet demonstration
 
@@ -86,21 +86,28 @@ Never commit secrets or send them in chat. The script writes `deployments/<chain
 
 After a successful Sepolia run, verify both contract addresses, their association, owners and receipt statuses. Copy the reviewed manifest to `public/deployments/current.json` and rebuild/redeploy the frontend. Source verification on a public explorer is a further step, not an implemented claim.
 
+To independently check an exported browser manifest against the chain, set `RPC_URL` in your local environment and run:
+
+```sh
+npm run contracts:verify -- CardVault-chain-11155111.json evidence/sepolia-verification.json
+```
+
+This read-only check verifies chain and contract association, successful canonical receipts, transaction destinations and deployment bytecode when creation transactions are included. It records confirmations and runtime hashes. It does not prove physical delivery or replace explorer source verification. Use a new output filename for each run; existing evidence is never overwritten.
+
 Cloud source/build metadata is in `.openai/hosting.json`, with D1 and R2 bindings. Cloud publication evidence is recorded in `evidence/cloud-deployment.json` when available. The current Sites-managed source repository is separate from a GitHub repository.
 
 ## GitHub handoff and contribution history
 
-The submission includes a source ZIP and a Git bundle preserving real commits. A GitHub repository has not been created because no destination or authenticated GitHub session has been supplied.
+Repository: [qwekker/cardvault-sc6106](https://github.com/qwekker/cardvault-sc6106). The repository is private; reviewers need access. The submission also includes a source ZIP and a Git bundle preserving real commits.
 
 ```sh
-git clone CardVault-history.bundle cardvault
+git clone https://github.com/qwekker/cardvault-sc6106.git cardvault
 cd cardvault
-git remote remove origin
-git remote add origin <YOUR_GITHUB_REPOSITORY_URL>
-git push -u origin HEAD
+npm ci
+npm run check
 ```
 
-Use the actual repository URL, preserve the commits and review `.github/workflows/ci.yml`. Do not manufacture author identities or backdate contributions. `docs/CONTRIBUTIONS.md` records confirmed scope decisions and discloses AI-generated code/documentation. Add only work actually performed.
+`.github/workflows/ci.yml` runs contract compilation, tests, type checking, a measured local lifecycle and a production build. Check the Actions result for the relevant commit before claiming cloud CI success. Do not manufacture author identities or backdate contributions. `docs/CONTRIBUTIONS.md` records confirmed scope decisions and discloses AI-generated code/documentation. Add only work actually performed.
 
 ## Deliverables and known limits
 

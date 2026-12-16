@@ -1,5 +1,7 @@
 name: Verify CardVault
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -10,8 +12,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run check
+      - run: npm run contracts:compile
+      - run: node --test --test-reporter=tap tests/*.test.mjs > evidence/tests.tap
+      - run: npm run typecheck
+      - run: npm run evaluate
+      - run: npm run build
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: local-chain-evidence
           path: evidence/
