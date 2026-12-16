@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "date": "2026-12-16",
+  "environment": "Local development preview, Codex in-app browser and Chrome",
+  "checks": [
+    {"name":"English and Chinese navigation, analytics empty state and custody labels", "passed":true},
+    {"name":"Language preference survives reload after hydration", "passed":true},
+    {"name":"Missing-wallet error is localized; signing controls remain disabled", "passed":true},
+    {"name":"No document horizontal overflow at 390px viewport (375px content area)", "passed":true},
+    {"name":"No document horizontal overflow at 1360px viewport (1345px content area)", "passed":true},
+    {"name":"Chrome MetaMask connects Account 1 on Sepolia", "passed":true}
+  ],
+  "limitations":["Wallet lifecycle transactions are recorded separately.","Screens inspected before V3 deployment; populated card and analytics states require additional verification.","No human usability study was performed."]
+}

@@ -1,7 +1,7 @@
 import solc from 'solc';
 import fs from 'node:fs';
 import path from 'node:path';
-const names=['CardRegistry','CardMarketplace'];
+const names=['CardRegistry','CardMarketplace','CardRegistryV3','CardMarketplaceV3'];
 const sources=Object.fromEntries(names.map(n=>[`${n}.sol`,{content:fs.readFileSync(`contracts/${n}.sol`,'utf8')}]));
 const input={language:'Solidity',sources,settings:{optimizer:{enabled:true,runs:200},evmVersion:'shanghai',outputSelection:{'*':{'*':['abi','evm.bytecode.object']}}}};
 const output=JSON.parse(solc.compile(JSON.stringify(input),{import:p=>{try{return {contents:fs.readFileSync(path.resolve(p.startsWith('@')?'node_modules':'contracts',p),'utf8')}}catch{return {error:`Missing ${p}`}}}}));

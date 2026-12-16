@@ -1,0 +1,6 @@
+sequenceDiagram
+ Buyer->>Marketplace: buy(id, expectedPrice), exact value
+ Marketplace->>Marketplace: clear listing; credit 95/3/2
+ Marketplace->>Registry: settleSale
+ Registry->>Registry: transfer receipt atomically
+ Beneficiary->>Marketplace: withdrawProceeds

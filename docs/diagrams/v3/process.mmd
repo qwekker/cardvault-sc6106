@@ -1,0 +1,14 @@
+stateDiagram-v2
+ Stored --> Listed: holder lists
+ Listed --> Stored: sale or cancellation
+ Stored --> Requested: holder requests
+ Requested --> Stored: holder cancels
+ Requested --> Preparing: custodian accepts
+ Preparing --> Shipped: custodian ships before deadline
+ Shipped --> Released: holder confirms or timeout transaction
+ Shipped --> Disputed: holder challenges
+ Requested --> Disputed: shipping deadline missed
+ Preparing --> Disputed: shipping deadline missed
+ Disputed --> Released: arbiter verifies delivery
+ Disputed --> Stored: arbiter verifies physical return
+ Disputed --> Compensated: arbiter awards collateral

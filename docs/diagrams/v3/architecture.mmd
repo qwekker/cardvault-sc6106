@@ -1,0 +1,8 @@
+flowchart LR
+ UI[Chinese / English wallet UI] --> W[MetaMask / Sepolia RPC]
+ W --> M[Marketplace V3]
+ M --> R[Registry V3]
+ W --> R
+ RPC[Confirmed event logs] --> I[Indexer]
+ I --> D[D1 or SQLite]
+ D --> A[Analytics]

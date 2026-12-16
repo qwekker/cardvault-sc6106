@@ -1,0 +1,11 @@
+export type Sale={id:string;tokenId:number;marketKey:string;price:string;seller:string;buyer:string;custodian:string;timestamp:number;block:number;hash:string;blockHash:string;sellerAmount:string;platformAmount:string;custodianAmount:string};
+export type Inventory={id:number;marketKey:string;custodian:string;state:number;name:string};
+export type IndexSnapshot={version:3;chainId:number;registry:string;marketplace:string;deploymentBlock:number;indexedBlock:number;blockHash:string;blockTime:number;head:number;confirmations:number;updatedAt:string;cards:Inventory[];sales:Sale[];complete:boolean};
+export function aggregate(snapshot:IndexSnapshot,days=30){
+ const cutoff=snapshot.blockTime-days*86400,sales=snapshot.sales.filter(s=>s.timestamp>=cutoff),active=snapshot.cards.filter(c=>c.state!==4&&c.state!==8),groups=new Map<string,Sale[]>();
+ for(const s of sales)groups.set(s.marketKey,[...(groups.get(s.marketKey)||[]),s]);
+ const markets=[...groups].map(([key,rows])=>{const prices=rows.map(x=>BigInt(x.price)).sort((a,b)=>a<b?-1:a>b?1:0),volume=prices.reduce((a,b)=>a+b,0n),middle=Math.floor(prices.length/2),median=prices.length%2?prices[middle]:(prices[middle-1]+prices[middle])/2n;return {key,name:snapshot.cards.find(c=>c.marketKey===key)?.name||key,samples:rows.length,volume:String(volume),mean:String(volume/BigInt(rows.length)),median:String(median),lastTrade:Math.max(...rows.map(s=>s.timestamp))};});
+ const estimates=new Map(markets.map(g=>[g.key,BigInt(g.median)]));let estimated=0n,priced=0;const custodians=new Map<string,{custodian:string;cards:number;priced:number;estimated:bigint}>();
+ for(const c of active){const value=estimates.get(c.marketKey),row=custodians.get(c.custodian)||{custodian:c.custodian,cards:0,priced:0,estimated:0n};row.cards++;if(value!==undefined){estimated+=value;priced++;row.priced++;row.estimated+=value;}custodians.set(c.custodian,row);}
+ return {days,cutoff,trades:sales.length,volume:String(sales.reduce((n,s)=>n+BigInt(s.price),0n)),active:active.length,priced,unpriced:active.length-priced,estimated:String(estimated),turnoverProxy:active.length?sales.length/active.length:null,markets,custodians:[...custodians.values()].map(r=>({...r,estimated:String(r.estimated)}))};
+}

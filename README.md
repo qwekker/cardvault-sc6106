@@ -1,3 +1,16 @@
+# CardVault V3
+
+Bilingual graded-card consignment DApp with fixed-price trading, 95/3/2 clearing, prepaid custodian collateral, buyer-confirmed redemption and dispute arbitration. Course/testnet only.
+
+- [V3 specification and security model](docs/V3.md)
+- [Bilingual V3 user manual](docs/USER-MANUAL-V3.md)
+- V3 source: `contracts/CardRegistryV3.sol`, `contracts/CardMarketplaceV3.sol`, `app/chain-lab-v3.tsx`.
+- `npm run check` runs both historical V2 and new V3 tests and local evaluations; `npm run build` builds the Worker; `npm run build:demo` builds the static wallet app.
+- Analytics: D1 migration `drizzle/0001_hot_starhawk.sql`; `POST /api/analytics` synchronizes confirmed on-chain events. `npm run index:v3` builds a SQLite-backed static snapshot after a verified V3 manifest is configured.
+- Public V3 deployment details are recorded in `public/deployments/v3.json`. A `pending` manifest is not a deployment claim. Existing `current.json` and `evidence/sepolia-*` belong to V2.
+
+The following historical notes describe V2 and remain for reproducibility. They do not describe V3 fee, role or redemption behavior.
+
 # CardVault
 
 SC6106 course prototype for graded-card consignment, fixed-price trading and physical redemption. Participant identified by the user: **Du Zhuotong**.

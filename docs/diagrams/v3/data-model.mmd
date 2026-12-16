@@ -1,0 +1,6 @@
+erDiagram
+ RECEIPT ||--o| LISTING : offers
+ RECEIPT ||--o| REDEMPTION : requests
+ CUSTODIAN ||--o{ RECEIPT : reserves_bond
+ SALE }o--|| RECEIPT : trades
+ INDEX_SNAPSHOT ||--o{ SALE : contains

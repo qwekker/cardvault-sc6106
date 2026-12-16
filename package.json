@@ -14,13 +14,16 @@
     "db:generate": "drizzle-kit generate",
     "contracts:compile": "node scripts/compile-contracts.mjs",
     "contracts:deploy": "node scripts/deploy-contracts.mjs",
-    "test": "node --test tests/domain.test.mjs tests/contracts.test.mjs tests/chain.test.mjs tests/chain-export.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "contracts:verify": "node scripts/verify-chain-export.mjs",
     "typecheck": "tsc --noEmit",
     "db:local": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_silly_gressill.sql",
     "evaluate": "node scripts/evaluate.mjs",
-    "check": "npm run contracts:compile && npm test && npm run typecheck && npm run evaluate",
-    "build:demo": "vite build --config vite.demo.config.ts"
+    "check": "npm run contracts:compile && npm test && npm run typecheck && npm run evaluate && npm run evaluate:v3",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "index:v3": "node --experimental-strip-types scripts/index-v3.mjs",
+    "evaluate:v3": "node scripts/evaluate-v3.mjs",
+    "contracts:deploy:v3": "node scripts/deploy-v3.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

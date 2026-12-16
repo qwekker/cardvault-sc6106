@@ -1,0 +1,329 @@
+{
+  "version": 3,
+  "generatedAt": "2026-12-16T02:24:58.232Z",
+  "environment": {
+    "node": "v24.24.0",
+    "network": "ephemeral local Ganache; not Sepolia",
+    "chainId": 1337,
+    "shippingWindow": 60,
+    "challengeWindow": 60
+  },
+  "deployment": {
+    "registry": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+    "marketplace": "0x42F2891E21C5d30D1f9e53CE213D1E2dfd66D6fB"
+  },
+  "transactions": [
+    {
+      "type": "deployRegistry",
+      "hash": "0x057cbc761b8d701ad52596bbe5a422e276b28a73208277d3a44b3b47d856d6ae",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 1,
+      "gasUsed": "3776599",
+      "status": "confirmed"
+    },
+    {
+      "type": "deployMarketplace",
+      "hash": "0xd9a5dc573bf1ebd97d1e1a31cb87cd02f72a7a8d252a27a0cfbf5f921adc980f",
+      "contract": "0x42F2891E21C5d30D1f9e53CE213D1E2dfd66D6fB",
+      "chainId": 1337,
+      "block": 2,
+      "gasUsed": "1200675",
+      "status": "confirmed"
+    },
+    {
+      "type": "setMarketplace",
+      "hash": "0x4abff165b3ae08c27496442db6cc372e05c03fca30168b51edc9a06b098b8cba",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 3,
+      "gasUsed": "51097",
+      "status": "confirmed"
+    },
+    {
+      "type": "depositBond",
+      "hash": "0x00ca8cc113a775355511c9e2386ebb03758477aa5883a9e87653a580ffcf683c",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 4,
+      "gasUsed": "67181",
+      "status": "confirmed"
+    },
+    {
+      "type": "register",
+      "hash": "0x065a8d11fbe257e0860f2536c2082c62acaa7fb66faf2621579f5040ea7d2849",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 5,
+      "gasUsed": "278312",
+      "status": "confirmed"
+    },
+    {
+      "type": "register",
+      "hash": "0x2460436d4849819e0bb60c07b03d2f634cd7dfa5e61cd2c977bf354710f1e933",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 6,
+      "gasUsed": "244112",
+      "status": "confirmed"
+    },
+    {
+      "type": "register",
+      "hash": "0x8ca14b6905b9e151733ea46c9568780081de161a86ed21cfe8947e23621ad32f",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 7,
+      "gasUsed": "244112",
+      "status": "confirmed"
+    },
+    {
+      "type": "list",
+      "hash": "0xebc5d6d2bc0febca306c66ae5a249958be698deff35fa3032931c95499eb4019",
+      "contract": "0x42F2891E21C5d30D1f9e53CE213D1E2dfd66D6fB",
+      "chainId": 1337,
+      "block": 8,
+      "gasUsed": "95554",
+      "status": "confirmed"
+    },
+    {
+      "type": "buy",
+      "hash": "0x311fcd174a008ac8b74d0e0263984a78369481b421cda3b524d3bab28d560726",
+      "contract": "0x42F2891E21C5d30D1f9e53CE213D1E2dfd66D6fB",
+      "chainId": 1337,
+      "block": 9,
+      "gasUsed": "184073",
+      "status": "confirmed"
+    },
+    {
+      "type": "withdrawProceeds",
+      "hash": "0xe2c0ad0cc8a14446dec1b79e85c35acb82ea14052de1b97e6d7f58eefba2850e",
+      "contract": "0x42F2891E21C5d30D1f9e53CE213D1E2dfd66D6fB",
+      "chainId": 1337,
+      "block": 10,
+      "gasUsed": "38414",
+      "status": "confirmed"
+    },
+    {
+      "type": "withdrawProceeds",
+      "hash": "0x80f981265afb70ce219f435d6050e94fc7e114c921d00ebe24dd8754aa986fc8",
+      "contract": "0x42F2891E21C5d30D1f9e53CE213D1E2dfd66D6fB",
+      "chainId": 1337,
+      "block": 11,
+      "gasUsed": "38414",
+      "status": "confirmed"
+    },
+    {
+      "type": "withdrawProceeds",
+      "hash": "0x6c88465bf52a62068a121f9e00da1ee21d1efb4f9d52afb40ffa5a8f0e01370e",
+      "contract": "0x42F2891E21C5d30D1f9e53CE213D1E2dfd66D6fB",
+      "chainId": 1337,
+      "block": 12,
+      "gasUsed": "36812",
+      "status": "confirmed"
+    },
+    {
+      "type": "requestWithdrawal",
+      "hash": "0xfbcf78dc87caf333b9a72d973114ff9995664426b806af18ca9814299690dc9d",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 13,
+      "gasUsed": "85421",
+      "status": "confirmed"
+    },
+    {
+      "type": "prepareWithdrawal",
+      "hash": "0xab8f8311654d6df63d55db9cd2edde2a777105f78168d516ff90435a01f5b793",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 14,
+      "gasUsed": "34801",
+      "status": "confirmed"
+    },
+    {
+      "type": "markShipped",
+      "hash": "0x2d02c9dc5aee7957bef7472321b0bd0a9f7e366e5c2627e3756bc4c10fda95c6",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 15,
+      "gasUsed": "80394",
+      "status": "confirmed"
+    },
+    {
+      "type": "confirmReceipt",
+      "hash": "0x0654ee611059e7f07ce5ab34bfaab493a36ef75bcac3046f4734c5b69018e798",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 16,
+      "gasUsed": "44479",
+      "status": "confirmed"
+    },
+    {
+      "type": "requestWithdrawal",
+      "hash": "0x2da8660dbc20b7746d7b915d07072dada4a480e625a7e4a6f13d804ad4188bba",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 17,
+      "gasUsed": "85421",
+      "status": "confirmed"
+    },
+    {
+      "type": "prepareWithdrawal",
+      "hash": "0x298e20bfd57e866729e1c60a23d0371200eb30cccff2dc0114af68edb8c56758",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 18,
+      "gasUsed": "34801",
+      "status": "confirmed"
+    },
+    {
+      "type": "markShipped",
+      "hash": "0x283123b41f76017f37d61c5e98bdc5aa0219565864f2c69ddab8dd8a7df721d1",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 19,
+      "gasUsed": "80394",
+      "status": "confirmed"
+    },
+    {
+      "type": "requestWithdrawal",
+      "hash": "0x21edc15fbbade2ef66fff9a305d862e97bd09fcf8ebb72a640003a78a8ac1f3c",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 20,
+      "gasUsed": "85421",
+      "status": "confirmed"
+    },
+    {
+      "type": "prepareWithdrawal",
+      "hash": "0x06791d660fde1b3490c11685933fc80fef22d4a25b2b7f7aac668bb424a6de40",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 21,
+      "gasUsed": "34801",
+      "status": "confirmed"
+    },
+    {
+      "type": "markShipped",
+      "hash": "0x70acaba2cc801797842c0fc7b31b7ce961115d46cdf0b040a74e860ecce0e660",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 22,
+      "gasUsed": "80394",
+      "status": "confirmed"
+    },
+    {
+      "type": "openDispute",
+      "hash": "0xbfad218d742e55c45dee334733aa88110235654e079f541fc84583dd485c7dd1",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 23,
+      "gasUsed": "78303",
+      "status": "confirmed"
+    },
+    {
+      "type": "resolveDispute",
+      "hash": "0x55eb0a4c263e387658fd28c5d0607ea566254ae212f3e89e8a725def58ad74f2",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 25,
+      "gasUsed": "108732",
+      "status": "confirmed"
+    },
+    {
+      "type": "withdrawCompensation",
+      "hash": "0x8594e44edb1af26923d7b1cf7735ce18eb29e09fc59549e3e7c20bd26f6e42c2",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 26,
+      "gasUsed": "36865",
+      "status": "confirmed"
+    },
+    {
+      "type": "finalizeAfterTimeout",
+      "hash": "0x4c6a58005224b6825b16e3d4a27ee527d7bc7706cddcdb797f27c654db525bfb",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 27,
+      "gasUsed": "44730",
+      "status": "confirmed"
+    },
+    {
+      "type": "withdrawBond",
+      "hash": "0xda652eac3c4a841c19f0bf404723f14778cf9c06de70fc50002fa914614d1cca",
+      "contract": "0x5B67F7C17c257AD9223BE1FB5E26c9f3618ff116",
+      "chainId": 1337,
+      "block": 28,
+      "gasUsed": "39058",
+      "status": "confirmed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "buyer owns purchased receipt",
+      "passed": true
+    },
+    {
+      "name": "seller receives 95 percent",
+      "passed": true
+    },
+    {
+      "name": "platform receives 3 percent",
+      "passed": true
+    },
+    {
+      "name": "custodian receives 2 percent",
+      "passed": true
+    },
+    {
+      "name": "buyer confirmation burns receipt",
+      "passed": true
+    },
+    {
+      "name": "dispute blocks timeout finalization",
+      "passed": true
+    },
+    {
+      "name": "reserved collateral funds compensation",
+      "passed": true
+    },
+    {
+      "name": "all collateral released or paid",
+      "passed": true
+    },
+    {
+      "name": "all compensation withdrawn",
+      "passed": true
+    },
+    {
+      "name": "all sale proceeds withdrawn",
+      "passed": true
+    },
+    {
+      "name": "registry balance reconciles",
+      "passed": true
+    },
+    {
+      "name": "marketplace balance reconciles",
+      "passed": true
+    },
+    {
+      "name": "all receipts independently verified",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "confirmedTransactions": 27,
+    "assertions": 13,
+    "passed": 13,
+    "businessGas": 2180999
+  },
+  "artifactSha256": {
+    "CardRegistryV3": "edbf98c34ff2922bd36b6ac040fa121ebc6f50c1e27d4de9918a2b6d5c237062",
+    "CardMarketplaceV3": "69a0a99fa17bd4c571716f65bc5e56353eded4affb3f5de83f8fb003b1cfa57a"
+  },
+  "limitations": [
+    "Local EVM only; not MetaMask or Sepolia evidence.",
+    "Physical delivery is simulated. Arbiter and intake assertions are trusted.",
+    "No usability study, audit, load test or financial price validation."
+  ]
+}
