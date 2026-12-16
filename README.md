@@ -1,120 +1,117 @@
-# CardVault · 卡藏
+# CardVault
 
-面向课程演示的已评级单卡寄售、固定价格交易与提卡原型。只覆盖这三个核心场景，不包含家庭代发、拍卖、抵押借贷或碎片化投资。
+SC6106 course prototype for graded-card consignment, fixed-price trading and physical redemption. Participant identified by the user: **Du Zhuotong**.
 
-## 当前完成范围
+Website: https://cardvault-graded-collection.qwek5605.chatgpt.site
 
-- 中文响应式界面：卡片市场、我的收藏库、寄售提交、保管方核验、提卡记录、流转日志。
-- 每个登录用户独立的演示工作区。通过角色选择器体验藏家、买家和保管方；这不是生产环境的多角色授权系统。
-- 服务端持久化：D1 保存模拟业务状态，R2 保存实拍图片。数据库使用版本号比较更新，避免两个页面并发购买覆盖数据。
-- 业务模拟使用虚构的 CVT 余额。CVT 不发行上链，没有价值，不对应真实资金。
-- 独立的 MetaMask 合约实验台：在 Sepolia 或本地测试链部署、关联两份合约，并直接完成登记、挂牌、购买、提卡、关闭凭证及领取销售款。
-- 完整 Solidity 源码、ABI/bytecode、命令行部署脚本、14 项自动化测试。
+**Hosting status:** this address last served the older private preview. V2 builds locally, but repeated Sites connection failures prevented its upload and public-access verification. See `evidence/cloud-deployment.json`; the public-cloud requirement is still outstanding.
 
-## 重要边界
+## What runs
 
-业务模拟页面与合约实验台是两个独立环境。模拟页面的提交和购买不会写入区块链；实验台以合约状态为准。当前尚无链上事件同步到市场图库、评级机构 API 接入、真实实物鉴定、托管服务、物流接入或生产权限治理。不能把业务模拟记录作为真实资产凭证。
+The default homepage is a MetaMask-signed marketplace. It reads ownership, listing price, seller credit and redemption state directly from two interacting Solidity contracts. The browser never receives a private key. Only Sepolia (11155111) and local chains (1337, 31337) are accepted by the interface and deployment script.
 
-合约在本地 EVM 完成自动化验证。Sepolia 上的实际部署由你在实验台连接自己的测试钱包后发起；提供源代码不代表已经完成公共测试网部署。平台为私有预览，其他同学能否访问取决于 Sites 的访问设置。
+`/simulation` is a separate authenticated practice workspace with D1 persistence and R2 photos. Its role selector and CVT balances are fictional. It does not write to the chain, and its database is not the source of truth for the public market.
 
-## 技术结构
+**Public Sepolia deployment has not been performed.** Connect a dedicated test wallet to deploy V2, or import existing V2 addresses. `public/deployments/current.json` deliberately contains empty addresses until a verified deployment is supplied. The site can be cloud-hosted before its contracts are deployed.
 
-- React 19 + TypeScript + Vinext / Vite。
-- Cloudflare Worker API + D1 / R2。
-- 由 Sites 提供 ChatGPT 登录与私有访问边界；服务端按稳定用户 ID 隔离数据。
-- Solidity 0.8.30，OpenZeppelin 5.4.0，ethers 6。
-- Ganache 本地 Shanghai EVM 执行合约测试。
+## Quick start
 
-```mermaid
-flowchart LR
-  A[中文业务模拟界面] --> B[Worker API / 登录校验]
-  B --> C[D1 独立演示工作区]
-  B --> D[R2 卡片照片]
-  E[MetaMask 合约实验台] --> F[CardMarketplace]
-  E --> G[CardRegistry]
-  F -->|锁定 / 原子转移凭证| G
-```
-
-## 本地运行
-
-需要 Node.js 22.13+，推荐 Node.js 24。首次初始化：
+Use Node.js 24 and npm. Do not use a production wallet.
 
 ```sh
 npm ci
 npm run contracts:compile
-npm run build
-npm run db:local
 npm run dev
 ```
 
-`db:local` 只用于新本地数据库，不重复执行同一个已应用迁移。打开开发服务打印的地址；本地模板登录模拟身份为 `seedy@sites.test`，仅限回环开发环境。托管版本使用平台真实登录。
+Open the printed local URL. For the optional simulator on a fresh local database:
 
 ```sh
-npm run typecheck
-npm test
+npm run build
+npm run db:local
 ```
 
-## 六分钟业务演示
+Run `db:local` only once for this migration on a new database. The local Sites starter uses `seedy@sites.test`; hosted simulation routes require platform sign-in. Core wallet screens do not require ChatGPT sign-in once the site audience is public.
 
-1. 使用「藏家 · 林」提交卡片，输入唯一证书编号；照片可选。
-2. 切换「保管方」，确认实物核验并分配独立库位。
-3. 切回藏家，在收藏库设置固定价格。
-4. 切换「买家 · 陈」，购买刚挂牌的卡片；归属和模拟余额同时更新。
-5. 买家在收藏库申请到店或寄送提卡。凭证进入锁定状态。
-6. 保管方先标记备妥，再确认交付；查看已出库状态和流转日志。
+## Verification
 
-演示联系人和地址应使用虚构资料。页面中的商品插画、评级及证书都属于示例。
+```sh
+npm run check
+npm run build
+```
 
-## 真实测试链演示
+`check` compiles contracts, runs 18 tests, type-checks and executes an independent measured lifecycle. `evidence/tests.tap` is the recorded test run; `evidence/local-evaluation.json` contains 10 local transaction receipts and 13 assertions. `npm run evaluate` rewrites that local evaluation with fresh ephemeral addresses. Ganache may fall back to JavaScript native bindings on Node 24.
 
-推荐准备两个测试钱包 A / B，以及足够的 Sepolia 测试 ETH。不要导入真实资产钱包的私钥给项目。
+## Wallet demonstration
 
-1. 在「智能合约实验台」连接钱包 A，网络选择 Sepolia。
-2. 点击部署：创建 `CardRegistry`、创建 `CardMarketplace`、将 Registry 绑定到 Marketplace，共三笔钱包确认。地址仅作为本机配置保存；资产状态始终从链读取。
-3. A 作为保管方调用 `register`，登记唯一评级机构＋证书编号，并指定 A 或其他测试账户为持有人。
-4. 持有人挂牌，例如 0.01 测试 ETH。
-5. 切换到 B 并重新连接钱包，购买。合约原子转移凭证并增加卖家待领取款项。
-6. 卖家调用 `withdrawProceeds` 领取测试 ETH；此操作与购买分开，避免买家支付受到收款方回调影响。
-7. B 申请提卡，A 模拟确认线下交付后关闭凭证。链上不记录地址和电话，只放随机示例摘要。
+1. Prepare test accounts A (custodian/seller) and B (buyer) with test ETH.
+2. A connects MetaMask on Sepolia and opens **连接与部署**. Deploy Registry, Marketplace and their association in three signed transactions.
+3. A opens **保管工作台**, registers a sample graded card with a unique certificate and A as holder. Metadata is public and must not contain personal information.
+4. A opens **我的寄存**, selects the card and lists at 0.01 test ETH.
+5. Switch MetaMask to B, reconnect and load the same contract addresses. B buys from **交易市场**. One transaction transfers the receipt and credits A's proceeds.
+6. B requests redemption using a synthetic reference. A accepts the request, locking cancellation, then confirms simulated delivery and burns the receipt.
+7. A withdraws sale proceeds. Export transaction evidence and inspect the public transaction links.
 
-页面禁止向非 Sepolia / 31337 / 1337 网络发送交易。这是前端安全边界，不是智能合约对链 ID 的限制；合约本身未经第三方审计。
+V1 contracts lack the acceptance state and are intentionally rejected. Clearing local connection settings does not delete contracts. Use the exported manifest to share the same deployment with other participants. The UI reads at most 100 receipts and refreshes after its own transactions or on manual refresh; it has no indexer or automatic cross-client event synchronization.
 
-命令行也可部署：在本地 shell 设置 `RPC_URL` 和 `DEPLOYER_PRIVATE_KEY`，然后运行 `npm run contracts:deploy`。部署记录保存为 `deployments/<chainId>.json`。不把私钥放进仓库，也不要把 `.env` 上传。
+## Contract design
 
-## 两份合约的职责
+`CardRegistry` stores restricted ERC-721 custody receipts, canonical certificate uniqueness, immutable card metadata, holder and lifecycle state. Only its owner registers and completes physical release. Only the configured Marketplace can lock, unlock or settle sales. Ordinary ERC-721 transfer paths are blocked. Certificates remain consumed after burn.
 
-### CardRegistry
+`CardMarketplace` holds fixed-price listings and pending seller proceeds. Buying requires the exact displayed price and amount. It removes the listing, credits the seller and transfers the receipt atomically. A separate pull payment uses checks-effects-interactions and OpenZeppelin ReentrancyGuard. The market owner can pause new trading while cancellation and exits remain available.
 
-- 基于 ERC-721 的受限寄存凭证。
-- 只有保管方能在核验后登记。
-- 评级机构和证书字符串均规范化；相同组合不能重复登记，即使原凭证已经出库销毁。
-- 凭证状态：Stored → Listed → Stored，或 Stored → WithdrawalRequested → Released。
-- 禁止普通 ERC-721 转账或授权代理绕过交易合约；凭证仅通过 Marketplace 原子结算转移。
-- 申请提卡需持有人签名；完成交付需保管方签名，随后销毁凭证。
-- 取消提卡在链上没有「备妥」中间态。若保管方需要和业务系统同步备货锁定，需要下一版扩展此状态。
+```mermaid
+flowchart LR
+  U[Collector / custodian] --> W[React UI + MetaMask]
+  W --> M[CardMarketplace]
+  W --> R[CardRegistry]
+  M -->|lock / unlock / settle| R
+  W -->|receipt confirmation and reads| C[Test-chain RPC]
+  S[Optional simulator] --> A[Authenticated Worker API]
+  A --> D[D1 workspaces]
+  A --> O[R2 photographs]
+```
 
-### CardMarketplace
+States: Stored (1), Listed (2), WithdrawalRequested (3), WithdrawalReady (5), Released (4). Stored can be listed or requested for redemption. A holder may cancel only before the custodian accepts. Acceptance is a separate transaction. Release burns the receipt and cannot be undone.
 
-- 固定价格测试 ETH 交易，买家不能购买自己的凭证。
-- 使用预期价格校验和精确金额校验，防止旧界面价格误成交。
-- 购买时先移除挂牌并记录应收款，再通过 Registry 转移凭证；任一步失败则整笔回滚。
-- 销售款采用主动领取，`ReentrancyGuard` 防重入。
-- 可暂停新增交易；暂停时仍可取消挂牌、领取款项和退出托管。
-- 无交易手续费、拍卖、价格预言机或借贷功能。
+## Deployments
 
-## 数据与并发
+Prefer the MetaMask UI. A command-line alternative reads `RPC_URL` and `DEPLOYER_PRIVATE_KEY` from the local process environment:
 
-课程模拟将一个工作区作为有版本号的 JSON 聚合保存在 D1。每次修改都带客户端 `revision`，通过条件 UPDATE 提交；并发冲突返回 409，页面刷新后要求重试。此设计适合小型隔离演示，并非大规模市场数据模型。容量上限为 1000 张模拟卡、最近 500 条日志及 1.5 MB 工作区 JSON。
+```sh
+npm run contracts:deploy
+```
 
-上传只接受 JPG、PNG、WebP，单文件最大 4 MB；检查文件签名，媒体读取校验工作区归属。访问策略保持私有。重置演示只清空业务记录，不删除已经上传的 R2 文件，也不影响区块链状态。
+Never commit secrets or send them in chat. The script writes `deployments/<chainId>-<timestamp>.json` with addresses, hashes, compiler settings and artifact checksums. It saves partial progress before waiting for receipts. Recover a failed run from the recorded addresses rather than redeploying blindly.
 
-## 验证与已知限制
+After a successful Sepolia run, verify both contract addresses, their association, owners and receipt statuses. Copy the reviewed manifest to `public/deployments/current.json` and rebuild/redeploy the frontend. Source verification on a public explorer is a further step, not an implemented claim.
 
-- TypeScript 类型检查、生产构建。
-- 8 项业务规则测试，6 项本地链合约测试。
-- 浏览器验证：模拟购买后归属更新、提卡申请、保管方备妥、确认交付、凭证关闭；桌面与手机断点检查。
-- 没有使用真实钱包签名，没有广播 Sepolia 交易。MetaMask UI 流程仍需你在具备测试钱包的浏览器中验证。
-- 模拟角色切换仅用于同一登录用户的课程工作区；不是生产权限模型。
-- 实物真伪、保管质量和交付事实依赖受信任保管方。哈希和 NFT 不会自动证明这些事实。
-- 当前只支持单次入库生命周期；已出库的相同证书不支持重新寄存，需要未来增加凭证世代规则。
-- 私有 Sites 预览依赖平台登录；未验证中国大陆网络可达性。
+Cloud source/build metadata is in `.openai/hosting.json`, with D1 and R2 bindings. Cloud publication evidence is recorded in `evidence/cloud-deployment.json` when available. The current Sites-managed source repository is separate from a GitHub repository.
+
+## GitHub handoff and contribution history
+
+The submission includes a source ZIP and a Git bundle preserving real commits. A GitHub repository has not been created because no destination or authenticated GitHub session has been supplied.
+
+```sh
+git clone CardVault-history.bundle cardvault
+cd cardvault
+git remote remove origin
+git remote add origin <YOUR_GITHUB_REPOSITORY_URL>
+git push -u origin HEAD
+```
+
+Use the actual repository URL, preserve the commits and review `.github/workflows/ci.yml`. Do not manufacture author identities or backdate contributions. `docs/CONTRIBUTIONS.md` records confirmed scope decisions and discloses AI-generated code/documentation. Add only work actually performed.
+
+## Deliverables and known limits
+
+- `docs/ACCEPTANCE.md`: requirement-to-evidence map.
+- `docs/TESTING.md`: tests, Gas measurements and unverified areas.
+- `docs/USER-MANUAL.md`: Chinese operating guide.
+- `docs/DEMO.md`: timed 10-minute live demonstration runbook.
+- `docs/CONTRIBUTIONS.md`: individual contribution draft for Du Zhuotong.
+- `docs/diagrams/`: architecture, contract interaction, data model, process and UI diagrams.
+- Submission bundle: technical report, testing report, user manual, contribution report and editable slides.
+
+The contract cannot authenticate a card, ensure custody solvency or prove delivery. Single-owner administration, loss of wallet keys, wrong-chain/address imports, delayed/redacted RPC results, and a malicious custodian remain material risks. The receipt is deliberately restricted and is not a generally transferable NFT. Metadata is limited to 512 bytes. Released certificates cannot be re-consigned. There is no logistics API, grading API, escrow dispute process, insurance, auction or lending module.
+
+No real MetaMask signing, public Sepolia broadcast, participant study, mainland-China accessibility test or third-party audit is claimed in the supplied local evidence. Finish the outstanding acceptance items before submitting the project as complete.

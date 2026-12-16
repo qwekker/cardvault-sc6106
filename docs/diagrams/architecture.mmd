@@ -1,0 +1,8 @@
+flowchart LR
+ UI[Wallet UI] --> W[MetaMask / RPC]
+ W --> M[CardMarketplace]
+ W --> R[CardRegistry]
+ M -->|lock unlock settle| R
+ S[Separate simulator] --> API[Authenticated Worker]
+ API --> D[D1]
+ API --> O[R2]

@@ -1,0 +1,10 @@
+flowchart TD
+ Home[Public wallet homepage] --> Market[Market]
+ Home --> Mine[My custody]
+ Home --> Custody[Custodian workbench]
+ Home --> Setup[Connect / deploy]
+ Market --> Receipt[Receipt detail]
+ Mine --> Receipt
+ Receipt --> Review[Transaction review]
+ Review --> Wallet[MetaMask signature]
+ Wallet --> Evidence[Receipt / evidence export]

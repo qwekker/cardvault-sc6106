@@ -1,0 +1,14 @@
+erDiagram
+ RECORD ||--o| LISTING : tokenId
+ RECORD ||--|| METADATA : embeds
+ SELLER ||--o| PROCEEDS : owns
+ RECORD { uint tokenId PK
+ bytes32 certificateKey UK
+ enum state
+ string metadataURI
+ bytes32 deliveryCommitment }
+ LISTING { uint tokenId PK
+ address seller
+ uint priceWei }
+ PROCEEDS { address seller PK
+ uint amountWei }

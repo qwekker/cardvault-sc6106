@@ -6,7 +6,8 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 
 /// @notice Educational custody receipts. A receipt does not authenticate a physical card.
 contract CardRegistry is ERC721, Ownable {
-    enum State { None, Stored, Listed, WithdrawalRequested, Released }
+    uint256 public constant VERSION = 2;
+    enum State { None, Stored, Listed, WithdrawalRequested, Released, WithdrawalReady }
     struct Record { bytes32 certificateKey; State state; string metadataURI; bytes32 deliveryCommitment; }
     mapping(uint256 => Record) public records;
     mapping(bytes32 => bool) public certificateUsed;
@@ -16,6 +17,7 @@ contract CardRegistry is ERC721, Ownable {
     event Registered(uint256 indexed tokenId, address indexed beneficiary, bytes32 indexed certificateKey);
     event WithdrawalRequested(uint256 indexed tokenId, address indexed holder, bytes32 deliveryCommitment);
     event WithdrawalCancelled(uint256 indexed tokenId);
+    event WithdrawalPrepared(uint256 indexed tokenId);
     event Released(uint256 indexed tokenId, address indexed holder, bytes32 deliveryProof);
     event MarketplaceConfigured(address indexed marketplace);
     constructor() ERC721("CardVault Custody Receipt", "CVCR") Ownable(msg.sender) {}
@@ -61,8 +63,13 @@ contract CardRegistry is ERC721, Ownable {
         require(ownerOf(tokenId)==msg.sender && records[tokenId].state==State.WithdrawalRequested,"Not requested");
         records[tokenId].state=State.Stored; records[tokenId].deliveryCommitment=bytes32(0); emit WithdrawalCancelled(tokenId);
     }
+    function prepareWithdrawal(uint256 tokenId) external onlyOwner {
+        require(records[tokenId].state==State.WithdrawalRequested,"Not requested");
+        records[tokenId].state=State.WithdrawalReady;
+        emit WithdrawalPrepared(tokenId);
+    }
     function completeWithdrawal(uint256 tokenId,bytes32 deliveryProof) external onlyOwner {
-        require(records[tokenId].state==State.WithdrawalRequested && deliveryProof!=bytes32(0),"Invalid release");
+        require(records[tokenId].state==State.WithdrawalReady && deliveryProof!=bytes32(0),"Invalid release");
         address holder=ownerOf(tokenId); records[tokenId].state=State.Released; _burn(tokenId);
         emit Released(tokenId,holder,deliveryProof);
     }

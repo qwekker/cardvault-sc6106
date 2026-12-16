@@ -1,0 +1,19 @@
+{
+  "implementationVersion": 2,
+  "status": "local-build-passed-upload-blocked",
+  "publicCloudRequirementMet": false,
+  "reason": "Sites MCP repeatedly returned HTTP transport connection errors; V2 upload and public-access change could not be completed.",
+  "attemptDate": "2026-12-16",
+  "projectId": "appgprj_6b21d53a08248191950ad92ec070cd95",
+  "existingUrl": "https://cardvault-graded-collection.qwek5605.chatgpt.site",
+  "lastVerifiedPublication": {
+    "description": "Older private preview, not current V2 source",
+    "accessMode": "custom",
+    "sourceCommit": "2598fc196a5d7cb624421fd23b8d7dde51ef3ef3",
+    "versionId": "appgprj_6b21d53a08248191950ad92ec070cd95~appgver_a5ca91616c048191886df2d551c5d264",
+    "deploymentId": "appgdep_6b21dbea4fe4819193b75c0b0ab3e841"
+  },
+  "v2DeploymentId": null,
+  "publicAccessVerified": false,
+  "sepoliaDeploymentStatus": "pending-wallet-deployment"
+}

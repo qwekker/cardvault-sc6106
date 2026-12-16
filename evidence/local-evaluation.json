@@ -1,0 +1,165 @@
+{
+  "generatedAt": "2026-12-16T00:41:40.536Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "chainId": 1337,
+    "network": "ephemeral local Ganache (not Sepolia)",
+    "hardfork": "shanghai",
+    "compiler": "solc 0.8.30",
+    "optimizerRuns": 200
+  },
+  "deployment": {
+    "registry": "0xEDF1E347B2D8Dc4c6590457fd537E4103559fdD1",
+    "marketplace": "0xa672FA357ac5eFC3d7bBeB878E9F6725Dd734E4A",
+    "custodian": "0x9e30c04cB877E663feaeD2e09973947b798ce90F"
+  },
+  "artifactSha256": {
+    "CardRegistry": "2199a2eba2945bdbedea2ffa212c3bf5ee5be0fe13c42b2ed64b52cb10757461",
+    "CardMarketplace": "15c298a6d408ae58ae757642eb53fe3f233d2bf34115c4380333d78707f16e89"
+  },
+  "transactions": [
+    {
+      "type": "deployRegistry",
+      "hash": "0xbe8220ff3ea7dbb8ef8318925928fd12633419a7fd1afac93ffb7cd821a008ce",
+      "gasUsed": "2085199",
+      "block": 1,
+      "status": 1
+    },
+    {
+      "type": "deployMarketplace",
+      "hash": "0xcc65992a9ee712a7143f076f323f251efbd02f50a056128c039410741e017e38",
+      "gasUsed": "749734",
+      "block": 2,
+      "status": 1
+    },
+    {
+      "type": "setMarketplace",
+      "hash": "0xea5e576fd41d3f3c729263011e22f3d27d0e0cf8e20b9f723bf01ecf11bfd1a3",
+      "gasUsed": "50079",
+      "block": 3,
+      "status": 1
+    },
+    {
+      "type": "register",
+      "hash": "0x1423cee7cd5fcbc3591aa9231538ad7cf55790632dfd289f3a400ba483335884",
+      "gasUsed": "337800",
+      "block": 4,
+      "status": 1
+    },
+    {
+      "type": "list",
+      "hash": "0x34262669ec226b7fdd4ae11af0be2842f14d55024d6229db9abf6efb3086c5e0",
+      "gasUsed": "83584",
+      "block": 5,
+      "status": 1
+    },
+    {
+      "type": "buy",
+      "hash": "0x8cb6530c4489ea48495abbc43c9e73dbdd6a247d9bf41d86f7977aafa4080cde",
+      "gasUsed": "108433",
+      "block": 6,
+      "status": 1
+    },
+    {
+      "type": "withdrawProceeds",
+      "hash": "0xcdccfc2a21c9b2a393733e525e780146e00155fbbdff7179f72c7e65b287b341",
+      "gasUsed": "33375",
+      "block": 7,
+      "status": 1
+    },
+    {
+      "type": "requestWithdrawal",
+      "hash": "0xa012048c234295f3a9d0a5a2bed5c098e2c67f7cf346bf2117b36cb68bcab35e",
+      "gasUsed": "53616",
+      "block": 8,
+      "status": 1
+    },
+    {
+      "type": "prepareWithdrawal",
+      "hash": "0x2a31a13fdbe96b49e4d7983aec7d23d28c5d953337422e77aea9eae8e7db5ea3",
+      "gasUsed": "30120",
+      "block": 9,
+      "status": 1
+    },
+    {
+      "type": "completeWithdrawal",
+      "hash": "0x44e8564a1dd4d835245a69d5c008d871d82f7198cb5cbf8d064e48164502231f",
+      "gasUsed": "37589",
+      "block": 10,
+      "status": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "duplicate certificate",
+      "passed": true
+    },
+    {
+      "name": "unauthorized listing",
+      "passed": true
+    },
+    {
+      "name": "underpayment",
+      "passed": true
+    },
+    {
+      "name": "overpayment",
+      "passed": true
+    },
+    {
+      "name": "self purchase",
+      "passed": true
+    },
+    {
+      "name": "second buyer cannot buy sold listing",
+      "passed": true
+    },
+    {
+      "name": "trading while withdrawal requested",
+      "passed": true
+    },
+    {
+      "name": "release without preparation",
+      "passed": true
+    },
+    {
+      "name": "cancel after custody acceptance",
+      "passed": true
+    },
+    {
+      "name": "burned receipt cannot be owned",
+      "passed": true
+    },
+    {
+      "name": "sale transfers ownership and credits exact seller proceeds",
+      "passed": true
+    },
+    {
+      "name": "seller credit zero after withdrawal",
+      "passed": true
+    },
+    {
+      "name": "final record Released",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "confirmedTransactions": 10,
+    "assertionsPassed": 13,
+    "assertionsTotal": 13,
+    "businessGas": 684517
+  },
+  "impactScenario": {
+    "assumption": "Three secondary sales after the same initial custody intake; owners choose continued storage until one final redemption.",
+    "baselineOutboundShipments": 3,
+    "vaultOutboundShipments": 1,
+    "reductionPercent": 66.7,
+    "evidenceType": "modeled workflow count, not a measured user or logistics study"
+  },
+  "limitations": [
+    "Local deterministic EVM execution is not public-network or MetaMask end-to-end verification.",
+    "Ephemeral addresses and hashes cannot be queried after the process closes.",
+    "No participant usability study or logistics outcome has been measured."
+  ]
+}

@@ -1,0 +1,8 @@
+stateDiagram-v2
+ [*] --> Stored: custodian registers
+ Stored --> Listed: holder lists
+ Listed --> Stored: cancel or sale
+ Stored --> Requested: holder requests
+ Requested --> Stored: holder cancels
+ Requested --> Ready: custodian accepts
+ Ready --> Released: custodian confirms delivery and burns

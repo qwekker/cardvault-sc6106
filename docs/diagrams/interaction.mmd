@@ -1,0 +1,7 @@
+sequenceDiagram
+ Buyer->>MetaMask: Review and sign purchase
+ MetaMask->>CardMarketplace: buy(id, expectedPrice), value
+ CardMarketplace->>CardMarketplace: Validate, delete listing, credit seller
+ CardMarketplace->>CardRegistry: settleSale(id,seller,buyer)
+ CardRegistry-->>Buyer: New holder
+ CardMarketplace-->>Buyer: Transaction receipt
