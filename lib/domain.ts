@@ -10,7 +10,7 @@ export const STATUS_NAMES: Record<Status,string> = { pending:'待核验',stored:
 export function emptyState(): State { return {cards:[],withdrawals:[],activity:[],balances:{seller:5000,buyer:5000},nextCard:1,nextWithdrawal:1,demo:true}; }
 function assert(value: unknown, message: string): asserts value { if(!value) throw new Error(message); }
 function str(v: unknown, max=160): string { assert(typeof v==='string','请输入有效文本'); const t=v.trim(); assert(t.length<=max,`内容不能超过 ${max} 字符`); return t; }
-function amount(v: unknown): number { const n=Number(v); assert(Number.isFinite(n)&&n>0&&n<=1e7,'请输入有效的正数金额'); return Math.round(n*100)/100; }
+function amount(v: unknown): number { const n=Number(v); assert(Number.isFinite(n)&&n>=0.01&&n<=1e7&&Math.abs(n*100-Math.round(n*100))<1e-6,'金额至少 0.01，最多保留两位小数'); return Math.round(n*100)/100; }
 function photo(v: unknown): string {const t=str(v??'',300); assert(!t||/^\/api\/media\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9.-]+$/.test(t),'图片地址无效');return t;}
 export function applyAction(original:State, action:Action, now=new Date().toISOString()):State {
  const s=structuredClone(original), role=action.role;
