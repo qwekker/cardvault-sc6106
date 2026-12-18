@@ -1,4 +1,6 @@
-# Testing report
+# CardVault V2 · Historical testing record
+
+This page covers the V2 baseline. For the 37 release tests, 22 browser checks and the separate V3 Sepolia runs, see [V3 testing](TESTING-V3.md). The [V3 recording](DEMO-V3.md) follows a different receipt and contract pair.
 
 Run date: 16 December 2026. Environment: Node.js 24.22.3 on macOS, solc 0.8.30, OpenZeppelin 5.4.0, Ganache 7.9.2 with Shanghai EVM, chain ID 1337. Sources and bytecode are included. No third-party audit is claimed.
 
@@ -49,11 +51,8 @@ The raw browser export is `evidence/sepolia-wallet-export.json`. An independent 
 
 Some MetaMask writes used an executor. Their evidence is based on ABI-decodable events emitted by the actual CardVault contracts; wrapper calldata and delegation authorization were not independently decoded. Direct calls and creation transactions are identified separately. Outer transaction value is not used as proof of the purchase price. Sepolia Gas is reported separately from the local Shanghai baseline and is not a measured fee or latency.
 
-## Outstanding tests
+## Limits of this V2 run
 
-- Wallet rejection, network-switch and replacement-transaction cases. Connection, A/B account switching and signing succeeded in the recorded session.
-- Independent public browser visit after cloud publication.
-- Participating collector/custodian usability tests. No participants were recruited and no feedback has been fabricated.
-- Sustained-load, indexer/reorg handling, fuzz/property testing and independent security review.
+The session covered connection, account switching and signing. It did not establish wallet rejection, network-switch or replacement behavior. This run also excluded a public cloud visit, sustained load testing, participant trials and an independent security audit. The later V3 index tests cover replay and reorganization handling separately.
 
-Use `docs/ACCEPTANCE.md` to close outstanding requirements before final submission.
+See [the evidence map](ACCEPTANCE-V3.md) for the V3 deployment, testing report and recorded demonstration.

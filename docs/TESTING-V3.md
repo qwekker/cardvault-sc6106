@@ -1,10 +1,18 @@
-# CardVault V3 Testing Report
+# CardVault V3 · Test evidence by version
 
-Reporting language: English. All new demonstrations and screenshots supporting this report use the English CardVault interface, except explicitly labeled Chinese localization checks. Test names, expected and observed results, evidence captions and demo narration are in English. Original historical evidence is preserved unchanged.
+The course submission’s 15-page testing report and the [recording](DEMO-V3.md) cover release `4ec8703`. Page 11 of the technical report distinguishes the release, local EVM, earlier Sepolia run and recorded run.
 
-## Recorded results
+| Evidence | Result | Scope |
+| --- | --- | --- |
+| Release tests | 37/37 passed | 19 regression, 12 V3 contract, three metadata and analytics, three photo catalog tests |
+| English browser checks | 22/22 passed | 15 functional checks and seven front/back pairs, covering all 14 original images |
+| Earlier V3 Sepolia workflow | 12 transactions, 20 lifecycle checks and three expected rejections | Receipt #1 sold for 0.001 test ETH |
+| Recorded V3 Sepolia workflow | 16 application transactions, 13/13 event and state checks | Receipt #2 sold for 0.0001 test ETH. Wallet funding is counted separately. |
+| Later local review | Nine focused tests, ESLint, TypeScript and the static build passed | The later working copy includes local interface and request-handling changes. |
 
-The recorded run on 16 December 2026 passed all 34 automated test groups with zero failures: 19 historical tests and 15 new V3 groups. The new groups comprise 12 contract groups and 3 metadata/analytics groups. Groups contain multiple assertions; 34 is not a count of every assertion. Raw results: evidence/v3-tests.tap.
+## Earlier implementation checks
+
+The [earlier TAP log](../evidence/v3-tests.tap) records 34 passing groups on 16 December 2026. It predates the three catalog tests included in the release total of 37. The counts overlap and should not be added together.
 
 An independent three-card local EVM scenario recorded 27 confirmed transactions and 13 successful checks. It exercises three-way clearing and withdrawals, buyer-confirmed burn, disputed compensation and public timeout finalization. Registry and Marketplace balances both end at zero. Business operations consumed 2180999 Gas in the recorded run; deployment transactions are excluded from that sum. Gas is not a measured fee or latency.
 
@@ -34,13 +42,19 @@ An independent three-card local EVM scenario recorded 27 confirmed transactions 
 | Indexed block is reorganized | Rebuild removes orphan sale | Pass |
 | Concurrent stale index writer | Reject without replacing newer data | Pass |
 
-## UI and build verification
+## Earlier UI, build and Sepolia checks
 
 The production Worker and static wallet builds passed. TypeScript checking passed. Local browser checks verified English/Chinese navigation, localized missing-wallet errors, disabled signing controls, remembered language, and no horizontal document overflow at 390px and 1360px viewport settings. Chrome connected the existing Account 1 wallet on Sepolia.
 
-The English MetaMask demonstration completed on Sepolia with 12 independently verified transactions: two deployments, association and nine business transactions. Twenty historical-state and event assertions passed, including exact 95/3/2 amounts, buyer ownership, the full redemption sequence, receipt burn, released collateral and proceeds withdrawal. Three additional read-only negative checks at the canonical post-request block rejected unauthorized registration, locked relisting and shipping before preparation. These eth_call checks do not broadcast failed transactions.
+The earlier English workflow on Sepolia produced 12 independently verified transactions including two deployments, association and nine business transactions. Twenty historical-state and event assertions passed, including exact 95/3/2 amounts, buyer ownership, the full redemption sequence, receipt burn, released collateral and proceeds withdrawal. Three additional read-only negative checks at the canonical post-request block rejected unauthorized registration, locked relisting and shipping before preparation. These eth_call checks do not broadcast failed transactions.
 
 Evidence: sepolia-v3-lifecycle-export.json, sepolia-v3-lifecycle-verification.json, sepolia-v3-lifecycle-checks.json and sepolia-v3-negative-checks.json. The sale price was 0.001 test ETH. Seller, treasury and custodian share Account 1; independent beneficiaries are tested locally. Executor-routed operations are verified through contract events, without claiming to decode every wrapper call. Marketplace balance ended at zero; Registry retained 0.003 test ETH of available, unreserved custodian collateral. Dispute compensation and timeout paths are locally tested, not claimed as V3 public-chain transactions.
+
+## Recorded purchase and redemption
+
+The [video](DEMO-V3.md) shows the custodian reserving 0.0005 test ETH and the buyer purchasing receipt #2. The three credits were 0.000095, 0.000003 and 0.000002 test ETH. The buyer disputed the first shipment. A verified return to storage kept the bond reserved. Confirmation after the second request burned the receipt and released the reserve.
+
+The evidence ZIP in folder 04 contains the original transaction exports and checks. The 16 application transactions were verified at block 12,347,785 and the state was checked at 12,347,813. The separate funding row explains the 17 entries in `live-transactions.csv`. The MetaMask site warning at 08:20 remains unresolved. Review the recording offline.
 
 ## Limits
 

@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {Wallet,ExternalLink,LoaderCircle,RefreshCw,CheckCircle2,ShieldCheck,AlertCircle,Download,Search,PackageCheck,Layers3,Store,Settings2} from 'lucide-react';
-import {BrowserProvider,Contract,ContractFactory,formatEther,parseEther,keccak256,toUtf8Bytes,isAddress,type Eip1193Provider,type InterfaceAbi} from 'ethers';
+import {BrowserProvider,Contract,ContractFactory,formatEther,parseEther,keccak256,toUtf8Bytes,isAddress,type ContractTransactionResponse,type ContractTransactionReceipt,type Eip1193Provider,type InterfaceAbi} from 'ethers';
 import {decodeMetadata,encodeMetadata,isTestChain,networkLabel,shortAddress,stateLabels,type CardMetadata,type ChainConfig} from '../lib/chain';
 type Asset={id:number;holder:string;status:number;price:string;seller:string;meta:CardMetadata;commitment:string};
 type Art={abi:InterfaceAbi;bytecode:string};
@@ -49,11 +49,21 @@ export default function ChainLab({assetBase='/'}:{assetBase?:string}){
   }catch(e){setError(explain(e));}finally{inFlight.current=false;setBusy('');}
  }
  useEffect(()=>{const e=ethereum();const invalidate=()=>{session.current++;setAccount('');setAssets([]);setAdmin('');setMarketAdmin('');setCredit('0');setSelected(null);setNotice('账户或网络已变化，请重新连接钱包。');};e?.on?.('accountsChanged',invalidate);e?.on?.('chainChanged',invalidate);e?.on?.('disconnect',invalidate);return()=>{e?.removeListener?.('accountsChanged',invalidate);e?.removeListener?.('chainChanged',invalidate);e?.removeListener?.('disconnect',invalidate);};},[]);
- async function recordTx(label:string,tx:{hash:string;wait:()=>Promise<any>},target:string){
+ async function recordTx(label:string,tx:ContractTransactionResponse|null,target:string):Promise<ContractTransactionReceipt>{
+  if(!tx)throw new Error('未收到交易响应。');
   const item:Evidence={type:label,hash:tx.hash,chainId:chain,contract:target,status:'pending'};setHistory(h=>[item,...h].slice(0,30));setNotice('交易已提交，等待链上确认…');
-  try{const receipt=await tx.wait();setHistory(h=>h.map(e=>e.hash===tx.hash?{...e,status:'confirmed',block:receipt.blockNumber,gasUsed:String(receipt.gasUsed)}:e));return receipt;}catch(e){setHistory(h=>h.map(t=>t.hash===tx.hash?{...t,status:'failed'}:t));throw e;}
+  try{
+   const receipt=await tx.wait();
+   if(!receipt)throw new Error('未收到交易回执。');
+   if(receipt.status!==1)throw new Error('交易执行失败。');
+   setHistory(h=>h.map(e=>e.hash===tx.hash?{...e,status:'confirmed',block:receipt.blockNumber,gasUsed:String(receipt.gasUsed)}:e));
+   return receipt;
+  }catch(e){
+   setHistory(h=>h.map(t=>t.hash===tx.hash?{...t,status:'failed'}:t));
+   throw e;
+  }
  }
- const transact=(label:string,target:'registry'|'marketplace',token:number|null,value:string,fn:(r:Contract,m:Contract)=>Promise<any>)=>run(label,async p=>{
+ const transact=(label:string,target:'registry'|'marketplace',token:number|null,value:string,fn:(r:Contract,m:Contract)=>Promise<ContractTransactionResponse>)=>run(label,async p=>{
   await read(config,p,account);const destination=config[target];
   if(!window.confirm(`${label}\n网络：${networkLabel(chain)}\n发送人：${account}\n合约：${destination}\n${token?`凭证：#${token}\n`:''}金额：${value} 测试 ETH（另需 Gas）\n请在 MetaMask 核对并签名。`))return;
   const signer=await p.getSigner();if(!same(await signer.getAddress(),account))throw new Error('账户已变化，请重新连接');
@@ -62,9 +72,9 @@ export default function ChainLab({assetBase='/'}:{assetBase?:string}){
  });
  const deploy=()=>run('部署合约',async p=>{
   if(!window.confirm('将在当前测试链部署 CardRegistry、CardMarketplace 并关联，共需最多 3 次 MetaMask 确认。当前账户将成为保管方。'))return;
-  const signer=await p.getSigner();let c={...config};
-  if(!c.registry){const a=await artifact('CardRegistry'),r=await new ContractFactory(a.abi,a.bytecode,signer).deploy();await recordTx('部署 CardRegistry',r.deploymentTransaction()!,await r.getAddress());c.registry=await r.getAddress();save(c,chain);}
-  if(!c.marketplace){const a=await artifact('CardMarketplace'),m=await new ContractFactory(a.abi,a.bytecode,signer).deploy(c.registry);await recordTx('部署 CardMarketplace',m.deploymentTransaction()!,await m.getAddress());c.marketplace=await m.getAddress();save(c,chain);}
+  const signer=await p.getSigner();const c={...config};
+  if(!c.registry){const a=await artifact('CardRegistry'),r=await new ContractFactory(a.abi,a.bytecode,signer).deploy();await recordTx('部署 CardRegistry',r.deploymentTransaction(),await r.getAddress());c.registry=await r.getAddress();save(c,chain);}
+  if(!c.marketplace){const a=await artifact('CardMarketplace'),m=await new ContractFactory(a.abi,a.bytecode,signer).deploy(c.registry);await recordTx('部署 CardMarketplace',m.deploymentTransaction(),await m.getAddress());c.marketplace=await m.getAddress();save(c,chain);}
   const r=new Contract(c.registry,(await artifact('CardRegistry')).abi,signer);if(await r.marketplace()==='0x0000000000000000000000000000000000000000')await recordTx('关联合约',await r.setMarketplace(c.marketplace),c.registry);
   await read(c,p,account);setNotice('部署和关联完成。可由保管方登记演示卡片，再由持有人挂牌。');setView('custody');
  });

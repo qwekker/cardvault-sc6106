@@ -1,27 +1,28 @@
-CardVault V3 Technical Report
+# CardVault V3 · Blockchain-Based Custody and Settlement for Real-World Assets
 
-Graded-card consignment with collateral and accountable delivery
+**An Experimental Study Using Graded Collectibles**
 
-SC6106 course project
-Participant: Du Zhuotong
-16 December 2026
-Version 3 implementation draft
+SC6106 · Du Zhuotong · Individual project
 
-Executive summary
+These implementation notes accompany the 14-page technical report in folder 01 of the course ZIP. The index in folder 02 locates the five final diagrams on pages 3, 4, 5, 7 and 10. The course submission’s [individual contribution report](CONTRIBUTIONS-V3.md) records 40 actual hours across 11 modules.
 
-CardVault V3 coordinates the sale of a graded trading card while a custodian retains the physical item. A buyer pays a fixed test-ETH price and receives a custody receipt atomically. The seller, platform and assigned custodian accrue 95%, 3% and 2% of the price. Each card has prepaid collateral, and a custodian cannot independently destroy the receipt simply by claiming to have shipped it.
+## Executive summary
 
-The implementation adds Chinese and English wallet workflows, a challenge period, buyer confirmation, dispute arbitration and historical analytics. Thirty-four automated test groups pass. A separate local scenario confirms 27 transactions and 13 checks. These are bounded software results. The English Sepolia workflow adds 12 verified transactions and 20 state/event checks. A delivered course presentation and participant review remain separate requirements.
+A stored asset can change hands without leaving the vault. Who can collect it, who gets paid and who bears a delivery loss? CardVault V3 tests these questions with graded cards. Each certificate identifies a pilot item that staff can compare with the photographs and grade. Physical authenticity, custody and the legal effect of the receipt still depend on people and agreements outside the blockchain.
 
-1. Problem and stakeholders
+The digital receipt serves a role similar to a warehouse receipt. The buyer pays and receives the digital claim in a single transaction. This delivery-versus-payment analogy covers the receipt only. The seller, platform and custodian accrue 95%, 3% and 2% of the price and withdraw later. A separate bond backs the custodian’s obligation.
+
+The two observed sales total 0.0011 test ETH. The [ten-minute demonstration](DEMO-V3.md) follows receipt #2 through a dispute, return to the vault and a second redemption request. Page 12 models how holding an item through successive sales could reduce shipping. The testnet results do not measure logistics savings.
+
+## 1. Problem and stakeholders
 
 Collectors may sell an item repeatedly without wanting a shipment after every transfer of ownership. The seller needs payment, the buyer needs an unambiguous right to redeem, and the custodian needs both compensation for its service and a clear instruction about whom to deliver to. An inventory spreadsheet can record those relationships, but participants must trust its operator to update every record consistently.
 
 Existing services demonstrate that storage and resale can be combined. PSA describes vault storage, fixed-price listings and ownership transfers. This supports the relevance of retained custody as a workflow. It does not prove demand for this particular DApp, a saving in China, or a need to replace existing services. [PSA Vault](https://www.psacard.com/info/psa-vault)
 
-The scope is a course/testnet demonstration for graded single cards. Family-assisted shipping is excluded. No interviews, participant trials or real warehouse observations have been conducted. The stakeholder analysis is a reasoned design model based on the user’s requirements.
+The scope is a course/testnet demonstration for graded single cards. Family-assisted shipping is excluded. No interviews, participant trials or real warehouse observations have been conducted. The stakeholder analysis uses the responsibilities and incentives of each role as design assumptions.
 
-2. Scope and architecture
+## 2. Scope and architecture
 
 Figure 1. V3 separates signed contract writes from derived analytics reads.
 
@@ -31,7 +32,7 @@ Marketplace V3 owns listings and sale credits. Registry V3 owns receipt identity
 
 V2 remains separately reproducible. Its contracts are non-upgradeable and its Sepolia receipts cannot demonstrate V3 behavior. The historical practice simulator remains separate from the bilingual V3 wallet workflow. Loan origination, fractional ownership and real shipping-address collection are outside this release.
 
-3. Smart-contract interaction
+## 3. Smart-contract interaction
 
 Figure 2. Purchase commits all clearing credits and receipt transfer in one transaction.
 
@@ -41,7 +42,7 @@ The Registry only accepts lock, unlock and settlement calls from its once-config
 
 Payouts use separate withdrawal calls rather than sending to beneficiaries during purchase. A rejecting recipient therefore cannot stop the sale. The withdrawal clears the credit before the external call and restores it if the transaction reverts. [Solidity common patterns](https://docs.soliditylang.org/en/latest/common-patterns.html)
 
-4. Data model and identity
+## 4. Data model and identity
 
 Figure 3. Receipt, redemption and financial records use distinct identities and liabilities.
 
@@ -51,7 +52,7 @@ Public metadata includes name, category, year, set, card number, variant, gradin
 
 Redemption stores shipping and challenge deadlines plus delivery, tracking and dispute commitments. D1 stores sales keyed by transaction hash and log index within a chain/contract scope. A snapshot stores its checkpoint block hash and a revision for concurrent-write protection. The database is a rebuildable index, not the ownership authority.
 
-5. Fees and collateral accounting
+## 5. Fees and collateral accounting
 
 The schedule and treasury are immutable for the deployment. Platform and custodian fees round down in integer wei, and the seller receives the exact remainder. When roles share an address, additions accumulate rather than overwrite. The UI labels claimable balances separately from wallet balances.
 
@@ -61,7 +62,7 @@ Physical release unlocks the allocation. An adverse arbitration result converts 
 
 The core invariants are reservedBond <= bondDeposits for each custodian, Registry liabilities equal deposits plus compensation, and Marketplace liabilities equal outstanding proceeds. Controlled tests reconcile balances exactly. Forced ETH donations could create a surplus, so the safety condition in general is balance at least liabilities.
 
-6. Redemption and arbitration
+## 6. Redemption and arbitration
 
 Figure 4. Shipped reaches Released on buyer confirmation or valid timeout. Arbitration resolves Disputed into verified return, compensation or verified delivery. The overdue-shipping branch also leads to Disputed.
 
@@ -71,7 +72,7 @@ If the shipping deadline passes before shipment, the holder can dispute. A dispu
 
 Deployment offers 300-second classroom windows or seven-day windows. These are fixed after deployment. No timer runs a transaction automatically. A long or uncertain delivery requires a timely dispute, because a tracking commitment alone is not delivery evidence.
 
-7. Security and risk mitigation
+## 7. Security and risk mitigation
 
 Registry and Marketplace use OpenZeppelin AccessControl and emergency pause controls. The Registry distinguishes administrators, custodians and arbiters, then checks the per-card custodian binding. Financial withdrawal entry points use ReentrancyGuard. Reusable modules support the design but do not constitute an audit. [OpenZeppelin access control](https://docs.openzeppelin.com/contracts/5.x/access-control)
 
@@ -79,7 +80,7 @@ Pausing stops new risk without preventing necessary exits, claims or dispute res
 
 Only synthetic evidence references are used. The browser generates a 32-byte random salt and hashes [salt, reference]. Preimages are exported separately and are not evidence of truth. A secure service for real personal shipping data is not implemented.
 
-8. Analytics and valuation limits
+## 8. Analytics and valuation limits
 
 The indexer reads confirmed Purchased events in bounded chunks of at most 1000 blocks, normally 12 blocks behind the Sepolia head. It reads inventory at the same checkpoint, checks canonical block hashes and rebuilds when an existing checkpoint changes. D1 atomic batches and revision checks reject a slower stale writer. The browser cannot submit prices or an arbitrary RPC endpoint.
 
@@ -87,7 +88,7 @@ The comparable key includes category, year, set, card number, variant, grader an
 
 This is a descriptive test-trade dashboard. Sparse samples, incorrect metadata and wash trades can distort values. The statistics must not drive collateral lending or claims about real market value. Indexing is manually triggered, and the static build displays the last exported snapshot. The course bounds are 100 receipts and 10000 indexed sales per deployment.
 
-9. User interface and workflow
+## 9. User interface and workflow
 
 Figure 5. The V3 workspace exposes role- and state-specific actions in both languages.
 
@@ -95,34 +96,42 @@ Chinese and English cover navigation, statuses, custody actions, funds, arbitrat
 
 Before each transaction, the UI refreshes chain state and reviews network, sender, destination, receipt and test-ETH amount. MetaMask requests the signature. Account or network changes invalidate the session. The evidence panel records submitted and confirmed hashes, including replacement receipts when reported by the provider. It exports session evidence for independent RPC verification.
 
-The wallet owns signing authority. The site does not request private keys or seed phrases. Synthetic commitment references and salts have a separate export so the public transaction report need not disclose them. Closing the session before export loses those browser-only materials. The English MetaMask scenario separately exercised populated receipts, purchase, funds and redemption. Mobile layout checks cover the earlier unconnected and empty states.
+The wallet owns signing authority. The site does not request private keys or seed phrases. Synthetic commitment references and salts have a separate export so the public transaction report need not disclose them. Closing the session before export loses those browser-only materials. The English recording shows purchase, settlement and redemption. The later local review covered both languages with the wallet disconnected, including responsive tables and controls. An unresolved MetaMask site warning appears at 08:20 in the video. Review the saved evidence offline.
 
-10. Testing and implementation evidence
+## 10. Testing and implementation evidence
+
+Release `4ec8703` passed 37 automated tests and 22 browser checks. The automated suite comprises 19 regression tests, 12 V3 contract groups, three metadata and analytics groups and three catalog tests. The browser checks include 15 functional checks and seven pairs of card photographs.
 
 The twelve V3 contract groups cover permissions, collateral reservation, exact payment, fee conservation, overlapping beneficiaries, ERC-721 bypass, buyer confirmation, challenge boundaries, dispute compensation, missed shipment, restoration and delivered arbitration, pause exits, revocation, and malicious receivers. Three additional groups test metadata, salted commitments, aggregates and an actual event index against local EVM logs.
 
 Index tests exercise replay deduplication, confirmation depth, a simulated reorganization and concurrent stale updates. The independent local scenario follows buyer confirmation, arbitration compensation and public timeout finalization. All sale proceeds and compensation are withdrawn, and both contract balances end at zero. These local hashes cease to be queryable when Ganache stops.
 
-V3 public evidence is in sepolia-v3-lifecycle-verification.json and sepolia-v3-lifecycle-checks.json. Three historical read-only calls also reject unauthorized minting, locked relisting and unprepared shipment. Public seller, treasury and custodian roles share one address; local tests use distinct beneficiaries. English reports distinguish these environments. No external audit or human study is claimed.
+The earlier Sepolia run recorded 12 transactions, including three setup calls. It passed 20 lifecycle checks and three negative read-only checks for unauthorized minting, locked relisting and premature shipment. Its sale price was 0.001 test ETH. See `evidence/sepolia-v3-lifecycle-verification.json` and `evidence/sepolia-v3-lifecycle-checks.json`.
 
-11. Measurable impact and evaluation plan
+The separate recorded run produced 16 application transactions and 13 event and state checks. The separate wallet funding transfer is excluded. Receipt #2 sold for 0.0001 test ETH against a 0.0005 reserve. One wallet received all three credits. The local EVM scenario used distinct beneficiaries. The local scenario comprised 27 transactions and 13 assertions, with 2,180,999 gas units for business operations.
+
+The recording shows an indexed inventory of 0.0001 test ETH at block 12,347,749. Confirmation burned receipt #2 at 12,347,754. The later index at 12,351,687 shows no active receipts and no inventory value. Both trades remain in the sales history. See [the release and local test records](TESTING-V3.md).
+
+## 11. Measurable impact and evaluation plan
 
 The current evidence measures execution correctness and resource use. It does not measure customer adoption, shipping loss, satisfaction or commercial profitability. A simple process model illustrates a possible handling benefit: after one common intake, three successive owners who retain the card in custody generate one outbound redemption shipment rather than three shipments after individual sales.
 
-The shipment model excludes the shared initial intake, storage, insurance, platform fees and dispute handling. It assumes every intermediate buyer chooses continued storage. The result is not an observed logistics saving and should not be generalized to buyers who want immediate delivery.
+If both intermediate buyers retain the same item in custody, one shipment replaces three, a modeled 66.7% reduction in outbound trips. The two recorded sales involved different assets. Neither measures this effect.
 
-A later study should predefine tasks for seller, buyer and custodian, record success without assistance, completion time and recoverable errors, and ask participants to identify who holds the physical card. Compare both language versions with the same tasks. Report participant counts, conditions and failed attempts. No participant names, observations or scores have been invented for this submission.
+The hypothetical example on page 12 assumes $25 per insured shipment. Avoiding two trips saves $50 before extra costs. Added costs of $35, $50 or $65 yield a net saving of $15, break-even or a $15 loss. These assumptions must account for storage, insurance, fees, disputes and financing the bond. A centralized vault could also avoid shipments. A field study would need to compare similar custody policies and measure reconciliation effort and errors.
 
-12. Deployment, contribution and future work
+A later study should predefine tasks for seller, buyer and custodian, record success without assistance, completion time and recoverable errors, and ask participants to identify who holds the physical card. Compare both language versions with the same tasks. Report participant counts, conditions and failed attempts. The pilot collected no human usability data.
 
-The private GitHub source repository is https://github.com/qwekker/cardvault-sc6106. Node.js 24 and the lockfile define the local setup. npm run check compiles both generations, runs tests and types, and executes local evaluations. npm run build creates the Worker; npm run build:demo creates the portable wallet build. The new D1 migration adds analytics tables without altering historical migration files.
+## 12. Deployment, contribution and future work
+
+The public GitHub source repository is https://github.com/qwekker/cardvault-sc6106. Node.js 24 and the lockfile define the local setup. npm run check compiles both generations, runs tests and types, and executes local evaluations. npm run build creates the Worker; npm run build:demo creates the portable wallet build. The new D1 migration adds analytics tables without altering historical migration files.
 
 The verified V3 manifest pins Registry 0x1bd3c826b0F4011Ca262b141BcF27ab7Dcd3Bd47 and Marketplace 0x50a57B1aB186D13bC8968EE168A3DC71e3769aFd on Sepolia. Both creation artifacts and mutual association are independently verified. Shipping and challenge windows are 300 seconds. Historical V2 evidence remains unchanged.
 
-The V3 cloud build was published successfully at https://cardvault-graded-collection.qwek5605.chatgpt.site with public access authorized by the participant and independently checked through an unauthenticated HTTP 200 response. CI run 49704237752 passed for commit 695fb78. The English V3 demonstration completed a 0.001 test-ETH sale, proceeds withdrawal and buyer-confirmed burn. Marketplace ended at zero; Registry retained 0.003 test ETH of free collateral. See docs/DEPLOYMENT-V3.md and the separate V3 evidence.
+The [public hosting record](../evidence/v3-verified-cloud-deployment.json) identifies `a5c4da9` at https://cardvault-graded-collection.qwek5605.chatgpt.site/. The video and testing report cover `4ec8703`. The subsequent local edits have no new public deployment. The local review recorded nine focused tests, ESLint, TypeScript and a static build. These checks cover a different version from the 37-test release suite.
 
-Du Zhuotong is the only named participant. The user defined the card-custody scope, the 95/3/2 proposal and the bilingual and risk-control requirements. AI assisted implementation, testing, research and document drafting. Actual personal hours, student ID and final contribution review have not been supplied. No additional team members or work history are fabricated.
+Du Zhuotong completed the project individually. The [contribution record](CONTRIBUTIONS-V3.md) gives the breakdown of 40 actual hours. Folder 05 contains the 12-slide presentation, video, English subtitles and transcript.
 
 Future NFT-backed lending would need independently defensible valuations, loan-to-value policy, manipulation controls, liquidation mechanics and enforceable custody rights. Fractionalization would require a separate solution to collective redemption. Neither is implemented. Nearer extensions include private evidence storage, independent arbitration and appeals, verified carrier events, paginated inventory and unattended indexing.
 
-The V3 contribution is a complete testable connection between commercial clearing, prepaid custody obligations and delivery-state controls. Its reliability remains conditional on wallet security, truthful intake, timely holder action, trusted arbitration and confirmed RPC data. The ten-minute runbook supports a later video or live demonstration; it is not itself evidence that the demonstration occurred.
+V3 connects sale settlement with prepaid custody obligations and delivery controls. Reliability depends on wallet security, accurate intake, timely holder action, trusted arbitration and confirmed chain data. No independent production audit or physical delivery trial was conducted.

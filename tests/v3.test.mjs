@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ganache from 'ganache';
 import solc from 'solc';
-import {BrowserProvider, ContractFactory, parseEther, id, ZeroHash, ZeroAddress} from 'ethers';
+import {BrowserProvider, ContractFactory, parseEther, id, ZeroHash} from 'ethers';
 const art=n=>JSON.parse(fs.readFileSync(`public/contracts/${n}V3.json`,'utf8'));
 const P=parseEther('0.001'),B=parseEther('0.002'),proof=id('random salt + demo evidence'),key=id('pokemon|2024|demo-set|025|base|PSA|10');
 async function fixture(t){
@@ -50,7 +50,7 @@ test('V3: exact-price atomic sale splits 95/3/2 into independent pull balances',
  assert.equal(await m.totalProceeds(),0n);await solvent(f);
 });
 test('V3: integer rounding conserves every wei and overlapping beneficiaries accumulate',async t=>{
- const f=await fixture(t),{r,admin,seller,custodian,mint,buyer}=f;
+ const f=await fixture(t),{admin,buyer}=f;
  for(const price of [1n,19n,33n,99n,101n,P,(1n<<255n)]){const parts=await f.m.split(price);assert.equal(parts.reduce((a,b)=>a+b,0n),price);assert.equal(parts[1],price*300n/10000n);assert.equal(parts[2],price*200n/10000n);}
  const a=art('CardRegistry'),b=art('CardMarketplace'),x=await new ContractFactory(a.abi,a.bytecode,admin).deploy(60,60);await x.waitForDeployment();
  const m=await new ContractFactory(b.abi,b.bytecode,admin).deploy(await x.getAddress(),admin.address);await m.waitForDeployment();await send(x.setMarketplace(await m.getAddress()));await send(x.depositBond({value:B}));await send(x.register(admin.address,'PSA','SAME-0001','',key,B));await send(m.list(1,101));await send(m.connect(buyer).buy(1,101,{value:101}));assert.equal(await m.proceeds(admin.address),101n);await send(m.withdrawProceeds(admin.address));assert.equal(await m.totalProceeds(),0n);

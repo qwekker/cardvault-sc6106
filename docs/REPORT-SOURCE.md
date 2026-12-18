@@ -1,23 +1,18 @@
-CardVault Technical Report
+# CardVault V2 · Historical implementation notes
 
-Graded-card consignment, fixed-price trading and physical redemption
+**SC6106 · Du Zhuotong · Individual project**
 
-SC6106 course project
-Participant: Du Zhuotong
-16 December 2026
-Version 2, submission draft
+These notes document the V2 design and its own tests on 16 December 2026. Its seller-only credit and custodian-confirmed burn show the baseline before V3 introduced three-way settlement, collateral and delivery disputes. The numbered figures here refer to the V2 designs in `docs/diagrams/`.
 
-Abstract
+For the graded-asset custody and settlement pilot, use the 14-page V3 technical report, final figures and [V3 implementation notes](REPORT-V3-SOURCE.md). The submission includes the [10-minute English video](DEMO-V3.md) and [individual contribution report](CONTRIBUTIONS-V3.md) covering 40 actual hours across 11 modules.
+
+## Abstract
 
 CardVault demonstrates a custody-based marketplace for graded individual trading cards. A custodian first verifies and stores a physical card, then issues a restricted digital receipt to its owner. Owners list receipts at a fixed price. A successful purchase transfers receipt ownership and credits the seller in one blockchain transaction. The new holder may keep the card in custody or request physical redemption. The custodian accepts the request before delivery, preventing a cancellation after preparation has started, and burns the receipt after simulated handover.
 
 The implementation combines a React interface, MetaMask transaction signing, two interacting Solidity contracts and an optional database-backed practice workspace. Nineteen automated tests pass. A local EVM lifecycle confirms ten transactions and thirteen assertions. A Chrome/MetaMask Sepolia session confirms twelve transactions, including a purchase at 0.001 test ETH and completed redemption; independent RPC checks verify its receipts and final state. These results establish bounded functional behavior; they do not establish physical authenticity, real-world service quality or production security.
 
-Submission status
-
-This draft uses only verified implementation and test observations. It records no invented interviews, student work hours or public-chain transaction hashes. The final submission must replace outstanding items with evidence actually collected.
-
-1. Problem, context and scope
+## 1. Problem, context and scope
 
 A graded trading card is an individually identifiable physical object. Its commercial description commonly includes the card name, issue year, grading organization, grade and certificate number. When a collector sells a card that remains in a third party’s custody, three records must agree: who can sell it, who has paid for it and who can request its release. A listing page alone does not establish that agreement.
 
@@ -35,13 +30,13 @@ A conventional transactional database can enforce the same workflow under one op
 
 The tradeoff is explicit: the chain adds signing friction, fees, confirmation delay and irreversible mistakes. The custodian still controls the physical object and can misrepresent custody or delivery. The prototype therefore demonstrates a limited coordination benefit, rather than eliminating trust or proving legal title.
 
-2. Stakeholders and acceptance criteria
+## 2. Stakeholders and acceptance criteria
 
 Stakeholders are defined by their decisions and responsibilities. In the two-account demonstration, account A combines custodian and seller only to reduce setup. The contract permissions still distinguish the receipt holder from the registry owner. A real deployment should separate those roles and introduce operational oversight.
 
 Functional requirements
 
-F1: connect MetaMask and sign state-changing actions in the wallet. F2: make CardRegistry and CardMarketplace interact during listing, cancellation and sale. F3: implement multiple transaction types, including purchase and redemption. F4: test permissions, state transitions and payment failure. F5: publish the interface to a cloud URL. The deliverable register in docs/ACCEPTANCE.md maps the remaining report, diagram, repository and presentation requirements to their evidence.
+F1: connect MetaMask and sign state-changing actions in the wallet. F2: make CardRegistry and CardMarketplace interact during listing, cancellation and sale. F3: implement multiple transaction types, including purchase and redemption. F4: test permissions, state transitions and payment failure. F5: publish the interface to a cloud URL. The [V3 submission guide](ACCEPTANCE-V3.md) maps the six course requirements to the final evidence.
 
 Non-functional requirements
 
@@ -49,11 +44,11 @@ The interface must distinguish submission from confirmation and refuse unsupport
 
 Accessibility goals include labelled controls, visible disabled states, readable mobile layouts and messages that explain missing wallets or rejected transactions. Local browser checks covered the unauthenticated entry and layout at two viewport widths. Actual completion rates, comprehension and time on task require participant testing and are not yet measured.
 
-3. System architecture and trust boundaries
+## 3. System architecture and trust boundaries
 
 Figure 1. Implemented architecture, with the optional simulator separated from chain authority.
 
-The frontend is built for Cloudflare hosting with React, TypeScript and Vinext. The V2 production build passed locally; its cloud upload remains pending. A static build also reuses the wallet component without the optional simulator backend. It loads contract ABIs and bytecode as static artifacts. ethers wraps the injected wallet provider. Read calls query the connected test chain, while each write call requests a wallet signature. No backend service signs market transactions on behalf of a user.
+The frontend is built for Cloudflare hosting with React, TypeScript and Vinext. The V2 production build passed locally. The upload attempt failed. A later V3 build was published separately. A static build also reuses the wallet component without the optional simulator backend. It loads contract ABIs and bytecode as static artifacts. ethers wraps the injected wallet provider. Read calls query the connected test chain, while each write call requests a wallet signature. No backend service signs market transactions on behalf of a user.
 
 The application validates the configured contract pair: registry version 2, the Registry’s marketplace address and the Marketplace’s registry address must agree. Reads use a common block tag so each refresh represents one chain snapshot. A successful write waits for its receipt before refreshing. Buyers still submit an expected price, because a displayed snapshot can become stale before execution.
 
@@ -61,7 +56,7 @@ An optional practice route uses the platform’s authenticated identity. Worker 
 
 The trust boundaries are the browser-to-wallet interface, the wallet-to-RPC connection, the Marketplace-to-Registry authorization boundary and the custodian-to-physical-card boundary. The first three are implemented in software; the last remains an external operational assumption. Hosting access control cannot substitute for contract authorization.
 
-4. Smart contract interaction and settlement
+## 4. Smart contract interaction and settlement
 
 Figure 2. A purchase commits payment credit and receipt ownership within one transaction.
 
@@ -73,7 +68,7 @@ The seller later calls withdrawProceeds. The contract clears credit before trans
 
 Restricted transfer behavior prevents an approved ERC-721 operator from bypassing the marketplace lifecycle. This is a deliberate receipt design limitation: third-party NFT marketplaces and arbitrary direct transfers are not supported. No auction, lending, oracle or fee logic is included.
 
-5. Data model and storage decisions
+## 5. Data model and storage decisions
 
 Figure 3. Core contract records and the separately scoped practice workspace.
 
@@ -85,7 +80,7 @@ The redemption commitment is the hash of a synthetic reference. It avoids publis
 
 The optional simulator stores one JSON aggregate per authenticated user in D1, along with a revision number. R2 stores validated images under owner-scoped keys. This is convenient for a small course workspace but lacks relational market queries and an event indexer. The data model and report do not treat this simulator as a shared production marketplace database.
 
-6. Consignment and redemption process
+## 6. Consignment and redemption process
 
 Figure 4. Contract lifecycle. The retained enum values put WithdrawalReady at 5 and Released at 4.
 
@@ -93,11 +88,11 @@ Intake begins with a human custody decision. After simulated inspection and rece
 
 Redemption has separate request, acceptance and completion actions. The holder supplies a reference hash and enters WithdrawalRequested. Before acceptance, the holder can cancel and return to Stored. Only the custodian can prepare the request. Preparation moves it to WithdrawalReady, where cancellation and listing are blocked. This closes the operational race in which a holder might cancel after physical release preparation has begun.
 
-After simulated delivery, the custodian submits a proof reference and completes withdrawal. The registry marks the record Released and burns the receipt. Completion is irreversible. The proof is an operator assertion, not a trustless physical oracle. A dishonest or unavailable custodian can still fail the service; the current prototype includes no independent dispute resolution or forced-delivery mechanism.
+After simulated delivery, the custodian submits a proof reference and completes withdrawal. The registry marks the record Released and burns the receipt. Completion is irreversible. The proof is an operator assertion, not a trustless physical oracle. A dishonest or unavailable custodian can still fail the service; V2 lacks an independent dispute process and cannot force physical delivery.
 
 The marketplace can pause new listings and purchases without disabling cancellation, proceeds withdrawal or the registry’s redemption path. This preserves exit options during an incident. If an operator loses its key or renounces ownership, some administrative actions may become unavailable. Governance recovery and multisignature controls remain future work.
 
-7. User interface and wallet signing
+## 7. User interface and wallet signing
 
 Figure 5. UI organization of the implemented wallet marketplace.
 
@@ -109,15 +104,15 @@ The browser records a submitted hash, waits for confirmation, then refreshes own
 
 The interface does not collect seed phrases or private keys. The deployment script is an alternative for local developers and reads an environment variable, but the presentation flow uses MetaMask. A missing extension produces a clear message. Chrome/MetaMask connection, A/B account switching and signing were exercised on Sepolia. Network switching, wallet rejection and replacement-transaction behavior remain unverified.
 
-8. Security analysis and residual risks
+## 8. Security analysis and residual risks
 
 The threat model includes an unauthorized buyer or seller, a stale frontend, a malicious receiving contract, accidental operation on the wrong network and an untrustworthy custodian. It assumes the EVM executes the deployed bytecode correctly. The frontend and RPC are not trusted to grant permissions; the contract is the final decision point for every state change.
 
 The backend practice API adds user scope, same-origin mutation checks, payload limits and optimistic revision updates. Photo upload checks supported file signatures and size, and read access requires the matching owner. These controls protect the simulator only; they are not proof of authorization for a public chain receipt.
 
-No independent audit, fuzzing campaign, formal verification or production incident exercise has taken place. The contracts are not upgradeable. Single-owner administration, immutable association and the lack of a recovery/dispute path are material constraints. A final report should preserve these limitations even after a successful public testnet demonstration.
+No independent audit, fuzzing campaign, formal verification or production incident exercise has taken place. The contracts are not upgradeable. Single-owner administration, immutable association and the lack of a recovery/dispute path are material constraints. V3 adds dispute handling, while the custodian and arbiter remain trusted parties.
 
-9. Testing method and measured results
+## 9. Testing method and measured results
 
 Automated tests run on Node.js 24.22.3 using Solidity 0.8.30, OpenZeppelin 5.4.0 and a Ganache Shanghai EVM. The recorded suite contains eight contract tests, eight simulator-domain tests, two frontend-helper tests and one evidence-verifier integration test. All nineteen pass. The raw TAP file, compiler artifacts and source are included. Named test counts do not imply exhaustive coverage.
 
@@ -127,7 +122,7 @@ Negative cases include unauthorized listing, duplicate certificates, underpaymen
 
 Local browser checks verified HTTP success, a missing-wallet message, disabled signing controls and no horizontal overflow at 1360- and 390-pixel viewports. The local hashes are not public explorer evidence. A separate Sepolia session produced 12 confirmed receipts and 16 lifecycle checks, including a 0.001 test-ETH purchase, burn and cleared seller credit. See docs/SEPOLIA.md for public hashes and separate Gas values. Gas is not a measured fee or latency.
 
-10. Impact evaluation and validation plan
+## 10. Impact evaluation and validation plan
 
 The strongest completed result is correctness under specified scenarios. All nineteen named tests pass, and the separate measured lifecycle reaches Released with no active owner and no remaining seller credit. This demonstrates the implemented invariants under those inputs. It does not quantify collector trust, error reduction in a warehouse or commercial demand.
 
@@ -137,16 +132,14 @@ A practical next validation would recruit consenting collectors and a custodian 
 
 Before collection, specify success criteria and retain anonymized raw records. Suggested targets are zero unauthorized completed transfers, correct identification of the current holder and a clear distinction between request acceptance and delivery. Time or satisfaction targets should be established with the course supervisor rather than invented after seeing results. No recruitment, interviews or survey findings are claimed here.
 
-11. Deployment, reproducibility and conclusion
+## 11. Deployment, reproducibility and conclusion
 
-The existing site is https://cardvault-graded-collection.qwek5605.chatgpt.site. Its last verified publication is the older private preview, not the current V2 implementation. Repeated Sites connection failures prevented V2 upload and public-access verification. evidence/cloud-deployment.json records this incomplete status. The static wallet build is ready; private-repository GitHub Pages was rejected by the current account plan. Public-cloud acceptance remains outstanding. Sepolia execution is verified separately.
+The [V2 hosting record](../evidence/cloud-deployment.json) captures a failed upload attempt. The later [V3 public hosting record](../evidence/v3-verified-cloud-deployment.json) identifies revision `a5c4da9`. The [V3 deployment notes](DEPLOYMENT-V3.md) distinguish that version from the recorded application and local revisions.
 
 Reproduction begins with Node.js 24, npm ci, npm run contracts:compile and npm run dev. npm run check compiles, tests, type-checks and regenerates local evaluation evidence. npm run build produces the cloud application. The optional simulator needs the documented D1 migration on a fresh local database. Source dependencies are locked, and contract artifacts record compiler identity.
 
-Sepolia Registry is 0x929b9463FD4186617c52d149c67BE678767Ab0f3 and Marketplace is 0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5. Both creation bytecodes, V2 association, owners and 12 canonical receipts were verified by RPC. Routed wallet calls are supported by events at the CardVault addresses; wrapper delegation details were not independently decoded. Token 1 is Released and seller credit is zero. The frontend manifest contains the verified pair. No explorer source verification is claimed.
+Sepolia Registry is 0x929b9463FD4186617c52d149c67BE678767Ab0f3 and Marketplace is 0xFDcD5cB78c864c3424E2Bd1597BBB9542B4E52B5. Both creation bytecodes, V2 association, owners and 12 canonical receipts were verified by RPC. Routed wallet calls are supported by events at the CardVault addresses; wrapper delegation details were not independently decoded. Token 1 is Released and seller credit is zero. The V2 manifest `public/deployments/current.json` contains this pair. V3 uses `public/deployments/v3.json`. No explorer source verification is claimed.
 
-The source and actual history are available at https://github.com/qwekker/cardvault-sc6106. This repository is private and requires evaluator access. GitHub Actions run 49691341401 passed all tests, type checking, local lifecycle measurement and the production build for commit 518c678. evidence/github-actions.json records the result. The source ZIP and Git bundle also preserve the implementation and history. The contribution report names Du Zhuotong, records confirmed requirements decisions and discloses AI assistance. The participant must add only work personally completed and verify the final submission.
+The [public repository](https://github.com/qwekker/cardvault-sc6106) is readable without signing in. GitHub Actions run 49691341401 covered V2 commit `518c678`. The submission includes the local source and [11 commit records](https://github.com/qwekker/cardvault-sc6106/commits/4ec870367ccd4a3b312ff5db3a0684149406d0eb/) through `4ec8703`.
 
-The editable slide deck and timed runbook prepare a ten-minute live demonstration. A runbook is not a recorded video or evidence that a live event occurred. Final acceptance requires the actual demonstration and its outcome. The recorded wallet session is technical rehearsal evidence, not a delivered course presentation. Local tests, public-chain receipts, modeled impact and human observations remain distinct.
-
-CardVault establishes a coherent, inspectable lifecycle for a bounded course prototype. Its main contribution is the alignment of sale settlement with custody-state restrictions, especially the separate redemption-acceptance step. Remaining work includes public V2 hosting, participant review and a delivered demonstration. Production use would additionally require custody governance, dispute handling, operational security and legal assessment appropriate to its deployment context.
+V2 introduced a separate acceptance step to prevent cancellation after release preparation starts. The [V3 recording](DEMO-V3.md) shows how the later design gives the buyer a chance to dispute shipment. Neither version can authenticate a physical asset or guarantee delivery.

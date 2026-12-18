@@ -1,6 +1,20 @@
-import {keccak256,toUtf8Bytes,hexlify,randomBytes} from 'ethers';
+import {keccak256,toUtf8Bytes,hexlify,randomBytes,isError,type TransactionReceipt,type TransactionResponse} from 'ethers';
 import {decodeMetadata,type CardMetadata} from './chain.ts';
 export type Language='zh'|'en';
+
+export async function waitForV3Receipt(tx:Pick<TransactionResponse,'wait'>):Promise<TransactionReceipt>{
+ let receipt:TransactionReceipt|null;
+ try{
+  receipt=await tx.wait();
+ }catch(error){
+  // A repriced transaction may confirm under a new hash. Never accept a cancellation.
+  if(!isError(error,'TRANSACTION_REPLACED')||error.cancelled||!error.receipt)throw error;
+  receipt=error.receipt;
+ }
+ if(!receipt)throw new Error('Missing transaction receipt');
+ if(receipt.status!==1)throw new Error('Transaction reverted');
+ return receipt;
+}
 export type MetadataV3=CardMetadata&{set:string;number:string;variant:string};
 export const statuses={zh:['未登记','在库','在售','申请提卡','已交付','备货锁定','已发货','争议中','已赔付'],en:['Unregistered','Stored','Listed','Requested','Released','Preparing','Shipped','Disputed','Compensated']};
 export const same=(a:string,b:string)=>!!a&&a.toLowerCase()===b.toLowerCase();

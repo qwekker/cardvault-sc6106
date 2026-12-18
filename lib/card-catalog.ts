@@ -24,7 +24,11 @@ export const cardCatalog: CatalogCard[] = [
 ];
 
 export const catalogName = (card:CatalogCard,lang:Language) => lang==='zh'?card.nameZh:card.meta.name;
-export const catalogPhoto = (card:CatalogCard,side:'front'|'back',base='/') => `${base}cards/${card.meta.grader.toLowerCase()}-${card.meta.certificate}-${side}.jpg`;
+const photoName = (card:CatalogCard,side:'front'|'back') => `${card.meta.grader.toLowerCase()}-${card.meta.certificate}-${side}`;
+export const catalogPhoto = (card:CatalogCard,side:'front'|'back',base='/') => `${base}cards/${photoName(card,side)}.jpg`;
+export const previewWidths = [320,640,1280] as const;
+export const catalogPreview = (card:CatalogCard,side:'front'|'back',width:typeof previewWidths[number],base='/') =>
+  `${base}card-previews/${photoName(card,side)}-${width}.webp`;
 export function matchCatalogCard(meta:MetadataV3){
   return cardCatalog.find(c=>canonical(c.meta.grader)===canonical(meta.grader)&&canonical(c.meta.certificate)===canonical(meta.certificate)&&marketKey(c.meta)===marketKey(meta));
 }

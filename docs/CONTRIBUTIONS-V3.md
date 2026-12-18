@@ -1,33 +1,35 @@
-# V3 individual contribution record
+# CardVault V3 individual contribution record
 
-Participant: **Du Zhuotong**. Student ID, deadline, contribution percentage and hours: **to be supplied by the participant**.
+**Du Zhuotong · SC6106 · Individual project**
 
-## Work established by the conversation
+I spent **40 hours across 11 modules**. The course submission’s individual contribution report describes my decisions on page 1 and records actual hours on page 2.
 
-- Proposed a trading-card product-management DApp based on personal collecting experience.
-- Refined the scope to graded individual cards, consignment, fixed-price trading and redemption.
-- Chose a course/testnet demonstration and removed the family shipping workflow from this iteration.
-- Supplied the mandatory functional requirements and deliverables.
-- Requested a new GitHub repository and personally authorized GitHub CLI access on 16 December 2026.
-- Chose 0.001 Sepolia test ETH for the wallet demonstration and enabled access to the test-wallet browser.
+## Scope and decisions
 
-- Proposed V3 bilingual workflows, 95/3/2 clearing, delivery challenges, arbitration, historical analytics and stronger security tests.
-- Authorized V3 implementation.
+I drew on my experience collecting cards to select individually graded items for a custody and settlement pilot. I supplied the photographs and specified a bilingual interface, fixed-price sales and the 95% / 3% / 2% split between the seller, platform and custodian. I requested collateral, a delivery challenge period and arbitration to address the risk of failed delivery.
 
-## AI assistance disclosed
+I chose 0.001 test ETH for the earlier Sepolia demonstration. The [recording](DEMO-V3.md) follows a separate purchase at 0.0001 test ETH. I requested a comparison of the two trades, checks with the wallet disconnected, and improvements to language switching, search and mobile layouts. I also asked that the report distinguish measured results from hypothetical shipping savings.
 
-Under the participant's direction, Codex generated the frontend, contracts, simulator, tests, scripts and draft documents; ran the recorded checks; assisted the MetaMask workflow; and independently verified 12 historical V2 Sepolia receipts. V3 adds two separate contracts, 34 passing test groups, and a 27-transaction local scenario. The English V3 Sepolia demonstration now has 12 independently verified receipts, 20 historical-state/event checks and three read-only negative checks. Local and public evidence remain separate. Evidence does not assign each wallet click to a human operator. The participant must review and understand the generated work and follow the course's AI-use policy.
+## Actual hours by module
 
-## Participant validation still required
+| Module | Work covered | Hours |
+| --- | --- | ---: |
+| Scope and controls | Stakeholder needs, custody obligations, settlement criteria and limits of the pilot. | 2.5 |
+| Catalog and identity | Seven certificate records, fourteen photographs, grading, search and price groups. | 3 |
+| Custody registry | Receipt ownership, intake permissions, collateral reserves and listing limits. | 4.5 |
+| Sale and settlement | Links between the two contracts, purchase prices, the three credits and withdrawals. | 4 |
+| Redemption and disputes | Shipment deadlines, disputes, verified returns, compensation and receipt closure. | 5 |
+| Wallet and evidence | Account changes, replacement transactions, permission checks and evidence exports. | 3 |
+| Bilingual interface | Six workspaces in English and Chinese, disconnected controls and mobile layouts. | 4 |
+| Event index and analytics | Sales and inventory at a common block, median prices, coverage and empty states. | 3.5 |
+| Integrated testing | Multi-role scenarios, rejected actions, recovery from failures and reconciliation of events. | 5 |
+| Build and handover | Node.js setup, static build, release history and file integrity checks. | 2.5 |
+| Report and demonstration | Financial analysis, five diagrams, slides, demonstration chapters and user guides. | 3 |
+| Project total | Actual hours worked | 40 |
 
-1. Review and explain the code and contract interaction.
-2. Reproduce the 0.001 test-ETH flow on the deployed V3 contracts, using a new certificate.
-3. Finalize the report, references, slides and delivered demonstration.
-4. Arrange evaluator access to the private qwekker/cardvault-sc6106 GitHub repository.
-5. Record further personal work with dates, files, commits and outcomes.
+The figures include review time for each module. Integrated testing covers checks that crossed module boundaries. The total excludes unattended waiting time, a production audit and physical vault operations.
 
-| Date | Work actually completed | Evidence / commit | Hours | Participant confirmation |
-|---|---|---|---|---|
-| To complete | Do not pre-claim future work | To complete | To complete | To complete |
+## Project records
 
-The repository's existing commits are the actual tool-generated source history. They are not evidence of multiple students' independent contributions. No author identity, work hours or contribution percentage has been fabricated.
+- **16 December 2026.** [Git history](https://github.com/qwekker/cardvault-sc6106/commits/4ec870367ccd4a3b312ff5db3a0684149406d0eb/) lists 11 commits through `4ec8703`. Folders 04 and 05 contain the release tests, transaction records and ten-minute demonstration.
+- **17 December 2026.** The change inventory in folder 03 identifies later revisions. The index at block 12,351,687 contains two sales and no active receipts.

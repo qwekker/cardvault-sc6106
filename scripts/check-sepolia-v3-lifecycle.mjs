@@ -1,4 +1,4 @@
-import fs from 'node:fs';import assert from 'node:assert/strict';import {Contract,JsonRpcProvider,parseEther,ZeroAddress} from 'ethers';
+import fs from 'node:fs';import assert from 'node:assert/strict';import {Contract,JsonRpcProvider,parseEther} from 'ethers';
 const report=JSON.parse(fs.readFileSync('evidence/sepolia-v3-lifecycle-verification.json'));
 const p=new JsonRpcProvider(process.env.RPC_URL||'https://ethereum-sepolia-rpc.publicnode.com',undefined,{cacheTimeout:-1});
 try {

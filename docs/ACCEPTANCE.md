@@ -1,22 +1,18 @@
-# SC6106 acceptance map
+# SC6106 · CardVault delivery and V2 evidence
 
-Owner identified by the user: Du Zhuotong. Deadline has not been supplied. GitHub repository: https://github.com/qwekker/cardvault-sc6106 (private).
+**Du Zhuotong · Individual project**
 
-| Requirement | Implementation / evidence | Status |
-|---|---|---|
-| MetaMask signing | Public marketplace, EIP-1193 provider, chain/account checks, receipt confirmation | Verified in Chrome/MetaMask Sepolia session; rejection/replacement cases remain untested |
-| Two interacting contracts | CardRegistry + CardMarketplace, register/list/buy/redemption/payout | Implemented; local EVM and Sepolia verified |
-| Two transaction types | More than two: mint, list, buy, payout, request, prepare, release | Verified locally and on Sepolia |
-| Smart contract tests | tests/contracts.test.mjs, evidence/tests.tap | 8 contract tests pass, 19 tests overall |
-| Public cloud deployment | Local V2 production build passed; older private Site exists | Pending: Sites connection failures prevented V2 upload and public access |
-| 10–15 page report | Technical report in submission bundle | 12-page draft, updated with Sepolia evidence; owner review pending |
-| Five diagram types | docs/diagrams: architecture, interaction, data, process, UI | Included |
-| GitHub repository and history | qwekker/cardvault-sc6106, actual Git history, CI, contribution record | Pushed; CI passed on 0594072; private repository requires reviewer access |
-| Contract deployment details | evidence/local-evaluation.json, frontend evidence export | 12 Sepolia receipts and creation-bytecode checks recorded in docs/SEPOLIA.md |
-| Testing report | docs/TESTING.md and separate Word report | Local suite and MetaMask happy path complete; remaining cases and user study explicit |
-| Slides | Editable presentation in submission bundle | Draft |
-| 10-minute demonstration | docs/DEMO.md timed live demonstration runbook | Rehearsal/live delivery or video recording pending |
-| User manual | docs/USER-MANUAL.md | Included |
-| Individual contribution | docs/CONTRIBUTIONS.md | Factual draft for Du Zhuotong to confirm |
+The [V3 submission guide](ACCEPTANCE-V3.md) maps all six requirements to the final files. These include the 14-page technical report, five system figures, a 12-slide deck, the [10-minute video](DEMO-V3.md), a bilingual user manual and the [40-hour individual contribution record](CONTRIBUTIONS-V3.md).
 
-Do not submit local Ganache transaction hashes as Sepolia evidence. Do not invent participant interviews, wallet signatures, team authorship or GitHub URLs.
+## Historical V2 baseline
+
+| Evidence | What the V2 records establish |
+| --- | --- |
+| [Contract interaction](REPORT-SOURCE.md) | CardRegistry and CardMarketplace handled registration, listing, purchase, seller payout and simulated redemption. V3 uses a separate pair. |
+| [Local tests](TESTING.md) | 19 automated tests, including eight contract tests. The separate local lifecycle produced 10 transactions and 13 assertions. |
+| [Sepolia](SEPOLIA.md) | The V2 wallet session produced 12 receipts, including a sale for 0.001 test ETH. Its addresses and receipts are separate from both V3 runs. |
+| Hosting | The V2 local build passed. Its upload failed. The later [public V3 deployment](DEPLOYMENT-V3.md) is the one identified in folder 04. |
+| Source history | The earlier CI record covers V2. [Git history](https://github.com/qwekker/cardvault-sc6106/commits/4ec870367ccd4a3b312ff5db3a0684149406d0eb/) lists the 11 commits through the V3 recording release, `4ec8703`. |
+| Design | The files in `docs/diagrams/` describe earlier designs. Folder 02 contains the five figures used in the final report. |
+
+Local chain transaction hashes apply only to their test runs. The public-chain checks and course demonstration are documented separately in [V3 testing](TESTING-V3.md).

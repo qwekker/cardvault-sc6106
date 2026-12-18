@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import ganache from 'ganache';
-import {BrowserProvider,ContractFactory,id,parseEther,keccak256,toUtf8Bytes} from 'ethers';
+import {BrowserProvider,ContractFactory,parseEther,keccak256,toUtf8Bytes} from 'ethers';
 import {syncIndex} from '../lib/indexer.ts';
 import {aggregate} from '../lib/analytics.ts';
 import {d1IndexStore} from '../lib/analytics-store.ts';

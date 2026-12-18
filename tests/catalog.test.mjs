@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-import {cardCatalog,catalogGroups,catalogPhoto,matchCatalogCard} from '../lib/card-catalog.ts';
+import sharp from 'sharp';
+import {cardCatalog,catalogGroups,catalogPhoto,catalogPreview,previewWidths,matchCatalogCard} from '../lib/card-catalog.ts';
 import {encodeV3,decodeV3,marketKey} from '../lib/v3.ts';
 
 test('Photo catalog: original front/back files match provenance hashes and deployment paths',()=>{
@@ -13,6 +14,21 @@ test('Photo catalog: original front/back files match provenance hashes and deplo
   assert.ok(entry);assert.equal(catalogPhoto(card,side,'/demo/'),'/demo'+path);
   const bytes=fs.readFileSync('public'+path);
   assert.equal(bytes.length,entry.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256);
+ }
+});
+test('Photo catalog: responsive previews preserve the whole card and support a static base path',async()=>{
+ for(const card of cardCatalog)for(const side of ['front','back']){
+  const original='public'+catalogPhoto(card,side);
+  const {width,height}=await sharp(original).metadata();
+  for(const size of previewWidths){
+   const path=catalogPreview(card,side,size);
+   assert.equal(catalogPreview(card,side,size,'/demo/'),'/demo'+path);
+   const preview=await sharp('public'+path).metadata();
+   assert.equal(preview.format,'webp');
+   assert.equal(preview.width,size);
+   assert.ok(Math.abs(preview.height-size*height/width)<=1);
+   assert.ok(fs.statSync('public'+path).size<fs.statSync(original).size);
+  }
  }
 });
 test('Photo catalog: seven metadata records round-trip with full CGC grade and other-collectibles category',()=>{

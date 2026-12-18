@@ -1,4 +1,6 @@
-# Verified Sepolia demonstration
+# CardVault V2 · Verified Sepolia workflow
+
+The addresses and receipts below are historical V2 evidence. The [V3 deployment record](DEPLOYMENT-V3.md) identifies the separate contracts used in the [10-minute recording](DEMO-V3.md). The recorded V3 sale was for 0.0001 test ETH.
 
 Date: 16 December 2026. Chain ID: **11155111**. This was a course testnet workflow using synthetic card metadata and simulated delivery, with Chrome and MetaMask.
 
@@ -9,7 +11,7 @@ Date: 16 December 2026. Chain ID: **11155111**. This was a course testnet workfl
 | A: custodian and seller | `0x0258E85f725F2d17f87f0f25984A7FD503448169` |
 | B: buyer | `0xF72d3B36594dA7b06E3994112C8B1516e57cB3aA` |
 
-The initial 0.01 listing was cancelled and replaced with **0.001 test ETH** at the user's request. The buyer purchased token 1, requested redemption and the custodian accepted and completed simulated delivery. The receipt was burned and the seller withdrew exactly 0.001 test ETH. Token 1 / PSA / DEMO-1001 cannot be reused; register a new unique certificate for the next demonstration.
+The initial 0.01 listing was cancelled and replaced with **0.001 test ETH** at the user's request. The buyer purchased token 1, requested redemption and the custodian accepted and completed simulated delivery. The receipt was burned and the seller withdrew exactly 0.001 test ETH. V2 token 1 was burned. Its certificate, PSA / DEMO-1001, remains consumed.
 
 | Operation | Sepolia Gas used | Block | Transaction |
 |---|---:|---:|---|
@@ -42,4 +44,4 @@ node scripts/check-recorded-demo.mjs /tmp/cardvault-new-verification.json /tmp/c
 
 Use fresh output names; evidence files are never overwritten by these checks. `check-recorded-demo.mjs` intentionally checks this recorded sample, its accounts and synthetic reference identifiers. The RPC must support historical reads at the verification block.
 
-The verifier distinguishes creation-bytecode matches, decoded direct calls and contract events through an executor. For routed writes it verifies events at CardVault addresses, not the executor's wrapper or all nested calls. A success receipt alone is insufficient. This session has no claim of explorer source verification, an independent audit, physical delivery, multiple human participants or a delivered ten-minute course presentation. Sepolia and local Gas measurements are different datasets.
+The verifier distinguishes creation-bytecode matches, decoded direct calls and contract events through an executor. For routed writes it verifies events at CardVault addresses, not the executor's wrapper or all nested calls. A success receipt alone is insufficient. The V2 records do not establish explorer source verification, an independent audit, physical delivery or multiple human participants. Sepolia and local Gas measurements are different datasets.
